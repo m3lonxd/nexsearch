@@ -2,18 +2,19 @@
    Arama kutusu sayfanın merkezi; vurgu rengi yalnızca odak, ana eylem ve bang'lerde. */
 
 :root {
-  --bg: #0f0e0c;
-  --bg-2: #181613;
-  --bg-3: #24211c;
-  --ink: #eee9df;
-  --ink-2: #aaa395;
-  --ink-3: #736d61;
-  --line: #2a2722;
-  --line-2: #3b3730;
-  --accent: #ff5427;
-  --accent-soft: rgba(255, 84, 39, .16);
-  --accent-ink: #120d0a;
-  --ok: #4fbf7a;
+  --bg: #05070a;
+  --bg-2: #0b0e13;
+  --bg-3: #141820;
+  --ink: #f5f7fa;
+  --ink-2: rgba(235, 240, 248, .72);
+  --ink-3: rgba(235, 240, 248, .5);
+  --line: rgba(235, 240, 248, .12);
+  --line-2: rgba(235, 240, 248, .2);
+  --accent: #3ddc84;
+  --accent-2: #2fd3c4;
+  --accent-soft: rgba(61, 220, 132, .16);
+  --accent-ink: #04140b;
+  --ok: #3ddc84;
   --warn: #e7b341;
   --danger: #ff6b5a;
   --shadow: 0 18px 50px rgba(0, 0, 0, .45);
@@ -43,40 +44,42 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #f4f1ea; --bg-2: #ffffff; --bg-3: #ebe6dc;
-  --ink: #17150f; --ink-2: #5a554b; --ink-3: #8a8477;
-  --line: #e0d9cb; --line-2: #cdc4b2;
-  --accent: #d93d0e; --accent-soft: rgba(217, 61, 14, .12); --accent-ink: #ffffff;
-  --ok: #23874a; --warn: #a87708; --danger: #c0341f;
-  --shadow: 0 18px 50px rgba(40, 30, 10, .14);
+  --bg: #f3f5f7; --bg-2: #ffffff; --bg-3: #e9edf1;
+  --ink: #0c1116; --ink-2: #454e58; --ink-3: #6b7480;
+  --line: rgba(12, 17, 22, .1); --line-2: rgba(12, 17, 22, .18);
+  --accent: #157347; --accent-2: #0b7285;
+  --accent-soft: rgba(21, 115, 71, .12); --accent-ink: #ffffff;
+  --ok: #157347; --warn: #a87708; --danger: #c0341f;
+  --shadow: 0 18px 50px rgba(15, 23, 32, .12);
   --glass-1: rgba(255, 255, 255, .55);
-  --glass-2: rgba(255, 255, 255, .72);
-  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, .75) 0%, transparent 55%);
+  --glass-2: rgba(255, 255, 255, .78);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, .8) 0%, transparent 55%);
   --glass-rim:
     inset 0 1px 0 rgba(255, 255, 255, .95),
-    inset 0 0 0 1px rgba(0, 0, 0, .05),
-    inset 0 -1px 0 rgba(0, 0, 0, .04);
-  --glass-drop: 0 10px 30px -14px rgba(40, 30, 10, .18);
-  --glass-edge: rgba(255, 255, 255, .6);
+    inset 0 0 0 1px rgba(12, 17, 22, .05),
+    inset 0 -1px 0 rgba(12, 17, 22, .04);
+  --glass-drop: 0 10px 30px -14px rgba(15, 23, 32, .16);
+  --glass-edge: rgba(12, 17, 22, .1);
   color-scheme: light;
 }
 @media (prefers-color-scheme: light) {
   :root[data-theme="system"] {
-    --bg: #f4f1ea; --bg-2: #ffffff; --bg-3: #ebe6dc;
-    --ink: #17150f; --ink-2: #5a554b; --ink-3: #8a8477;
-    --line: #e0d9cb; --line-2: #cdc4b2;
-    --accent: #d93d0e; --accent-soft: rgba(217, 61, 14, .12); --accent-ink: #ffffff;
-    --ok: #23874a; --warn: #a87708; --danger: #c0341f;
-    --shadow: 0 18px 50px rgba(40, 30, 10, .14);
+    --bg: #f3f5f7; --bg-2: #ffffff; --bg-3: #e9edf1;
+    --ink: #0c1116; --ink-2: #454e58; --ink-3: #6b7480;
+    --line: rgba(12, 17, 22, .1); --line-2: rgba(12, 17, 22, .18);
+    --accent: #157347; --accent-2: #0b7285;
+    --accent-soft: rgba(21, 115, 71, .12); --accent-ink: #ffffff;
+    --ok: #157347; --warn: #a87708; --danger: #c0341f;
+    --shadow: 0 18px 50px rgba(15, 23, 32, .12);
     --glass-1: rgba(255, 255, 255, .55);
-    --glass-2: rgba(255, 255, 255, .72);
-    --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, .75) 0%, transparent 55%);
+    --glass-2: rgba(255, 255, 255, .78);
+    --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, .8) 0%, transparent 55%);
     --glass-rim:
       inset 0 1px 0 rgba(255, 255, 255, .95),
-      inset 0 0 0 1px rgba(0, 0, 0, .05),
-      inset 0 -1px 0 rgba(0, 0, 0, .04);
-    --glass-drop: 0 10px 30px -14px rgba(40, 30, 10, .18);
-    --glass-edge: rgba(255, 255, 255, .6);
+      inset 0 0 0 1px rgba(12, 17, 22, .05),
+      inset 0 -1px 0 rgba(12, 17, 22, .04);
+    --glass-drop: 0 10px 30px -14px rgba(15, 23, 32, .16);
+    --glass-edge: rgba(12, 17, 22, .1);
     color-scheme: light;
   }
 }
@@ -98,7 +101,7 @@ body {
   background-color: var(--bg);
   background-image:
     radial-gradient(60% 40% at 12% -6%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
-    radial-gradient(50% 36% at 100% 100%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
+    radial-gradient(50% 36% at 100% 100%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 70%);
   background-attachment: fixed, fixed;
   font-family: var(--f-body); font-size: 15px; line-height: 1.55;
   min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
