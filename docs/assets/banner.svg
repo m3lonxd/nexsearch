@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="NexSearch — a private search and browsing proxy">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05070a"/>
+      <stop offset="1" stop-color="#081210"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3ddc84" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#3ddc84" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2fd3c4" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#2fd3c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#d4ffe9"/>
+      <stop offset="1" stop-color="#3ddc84"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".04"/>
+    </pattern>
+    <clipPath id="card"><rect width="1200" height="300" rx="24"/></clipPath>
+    <style>
+      .orb { animation: drift 15s ease-in-out infinite alternate; }
+      .orb2 { animation: drift2 19s ease-in-out infinite alternate; }
+      .ping { animation: ping 2.2s ease-out infinite; transform-origin: 1056px 134px; }
+      .chip { font: 500 15px 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace; fill: #eafff4; }
+      @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(130px, 24px); } }
+      @keyframes drift2 { from { transform: translate(0, 0); } to { transform: translate(-150px, -20px); } }
+      @keyframes ping { 0% { r: 4; opacity: .9; } 100% { r: 26; opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .orb, .orb2, .ping { animation: none; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="300" fill="url(#bg)"/>
+    <rect width="1200" height="300" fill="url(#grid)"/>
+    <circle class="orb" cx="280" cy="90" r="270" fill="url(#glow)"/>
+    <circle class="orb2" cx="980" cy="240" r="250" fill="url(#glow2)"/>
+    <rect width="1200" height="300" fill="url(#sheen)"/>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="299" rx="23.5" fill="none" stroke="#fff" stroke-opacity=".14"/>
+
+  <text x="72" y="148" font-family="Inter, -apple-system, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="80" font-weight="800" letter-spacing="-2.5" fill="url(#ink)">NexSearch</text>
+
+  <text x="76" y="192" font-family="Inter, -apple-system, 'SF Pro Text', 'Segoe UI', sans-serif" font-size="23" fill="#c7d6cf">A private search and browsing proxy, open any site</text>
+
+  <g transform="translate(76 222)">
+    <rect width="158" height="34" rx="17" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".16"/>
+    <text class="chip" x="79" y="22" text-anchor="middle">no tracking</text>
+    <rect x="170" width="112" height="34" rx="17" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".16"/>
+    <text class="chip" x="226" y="22" text-anchor="middle">static</text>
+    <rect x="294" width="150" height="34" rx="17" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".55"/>
+    <text class="chip" x="369" y="22" text-anchor="middle">proxy-first</text>
+  </g>
+
+  <g transform="translate(1000 94)">
+    <circle cx="56" cy="40" r="30" fill="none" stroke="#fff" stroke-opacity=".26" stroke-width="5"/>
+    <line x1="78" y1="62" x2="104" y2="88" stroke="#fff" stroke-opacity=".26" stroke-width="7" stroke-linecap="round"/>
+    <circle class="ping" cx="56" cy="40" r="4" fill="#3ddc84"/>
+    <circle cx="56" cy="40" r="4" fill="#3ddc84"/>
+  </g>
+</svg>
