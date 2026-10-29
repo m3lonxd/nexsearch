@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexSearch · Görünmeden gez</title>
+<meta name="description" content="Siteleri ve aramaları bir aktarıcı üzerinden aç; hedef site senin IP adresini değil aktarıcınınkini görür.">
+<meta name="theme-color" content="#0e0d0b">
+<meta property="og:title" content="NexSearch · Görünmeden gez">
+<meta property="og:description" content="Siteleri ve aramaları bir aktarıcı üzerinden aç; hedef site senin IP adresini değil aktarıcınınkini görür.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var s=JSON.parse(localStorage.getItem('nx_settings')||'{}');document.documentElement.dataset.theme=s.theme||'dark';if(s.animation===false)document.documentElement.classList.add('calm')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="home">
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h7c4 0 3-14 6-14s2 14 6 14h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9" r="3.4" fill="var(--accent)"/></svg><span>NexSearch</span></a>
+<nav class="nav" aria-label="Ana menü"><a href="/" aria-current="page">Ara</a><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
+</div></header>
+<main id="icerik">
+<section class="hero"><div class="wrap">
+<div class="hero-top">
+<h1>Görünmeden<br><span class="soft">gez.</span></h1>
+<p class="lede">Yazdığın adres önce aktarıcıya gider. Siteye aktarıcı bağlanır, sayfayı sana o getirir. Hedef site senin IP adresini görmez.</p>
+</div>
+
+<div class="route" aria-hidden="true">
+<svg viewBox="0 0 1000 156">
+<path class="direct" d="M340 124H660"/>
+<text class="t-direct" x="500" y="150" text-anchor="middle">doğrudan bağlantı yok</text>
+<path id="route-path" class="path" d="M10 124H340C410 124 420 40 490 40H510C580 40 590 124 660 124H990"/>
+<circle class="end" cx="10" cy="124" r="5"/>
+<circle class="node" cx="500" cy="40" r="8"/>
+<circle class="end" cx="990" cy="124" r="5"/>
+<circle id="packet" class="packet" cx="10" cy="124" r="6"/>
+<text x="10" y="104">sen</text>
+<text class="t-relay" x="500" y="18" text-anchor="middle">aktarıcı</text>
+<text id="route-target" class="t-target" x="990" y="104" text-anchor="end">hedef site</text>
+</svg>
+</div>
+
+<form id="search" class="search" role="search" autocomplete="off">
+<label for="q">Adres ya da arama</label>
+<input id="q" name="q" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="Adres yaz ya da ara" autofocus>
+<button class="go" type="submit"><span class="go-label">Aktarıcıyla aç</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</form>
+<div class="hint"><span id="mode" class="mode">adres ya da arama</span><span class="keys"><kbd>Ctrl</kbd> + <kbd>K</kbd> ile her sayfadan buraya dön</span></div>
+</div></section>
+
+<div class="wrap"><div class="deck">
+<section aria-labelledby="fav-h">
+<div class="deck-head"><h2 id="fav-h">Kısayollar</h2><span class="count"><span id="fav-count">0</span> site</span></div>
+<ul id="favs" class="rows"></ul>
+<button id="add-fav" class="add-row" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Kısayol ekle</button>
+</section>
+<section aria-labelledby="hist-h">
+<div class="deck-head"><h2 id="hist-h">Son açılanlar</h2><span class="count"><span id="hist-count">0</span> kayıt</span></div>
+<ul id="hist" class="hist"></ul>
+<p><button id="clear-hist" class="link-btn" type="button" hidden>Geçmişi temizle</button></p>
+</section>
+</div></div>
+
+<dialog id="fav-dialog" class="modal" aria-labelledby="fav-dlg-h">
+<form id="fav-form" novalidate>
+<h2 id="fav-dlg-h">Kısayol ekle</h2>
+<label for="fav-name">Ad</label>
+<input id="fav-name" type="text" maxlength="40" placeholder="Sitenin adı">
+<label for="fav-url">Adres</label>
+<input id="fav-url" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="ornek.com">
+<p id="fav-err" class="form-err" role="alert"></p>
+<div class="btns"><button id="fav-cancel" class="btn" type="button">Vazgeç</button><button class="btn primary" type="submit">Ekle</button></div>
+</form>
+</dialog>
+</main>
+<footer class="foot"><div class="wrap">
+<span>NexSearch. Kısayolların ve geçmişin yalnızca bu tarayıcıda saklanır.</span>
+<nav aria-label="Alt menü"><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+title: Ayarlar · NexSearch
+desc: Aktarıcı adresi, arama motoru, görünüm ve bu tarayıcıdaki veriler.
+page: settings
+---
+<header class="page-head"><div class="wrap">
+<h1>Ayarlar</h1>
+<p>Değişiklikler anında bu tarayıcıya kaydedilir.</p>
+</div></header>
+
+<div class="wrap"><div class="settings">
+<section class="set">
+<div><h2>Aktarıcı</h2><p>Sitelerin üzerinden açıldığı proxy. Hedef adres sona eklenir; farklı bir yerde olması gerekiyorsa <code>{url}</code> yaz.</p></div>
+<form id="proxy-form" novalidate>
+<div class="field"><label class="sr" for="proxy-url">Aktarıcı adresi</label><input id="proxy-url" type="url" spellcheck="false" autocapitalize="off"></div>
+<p id="proxy-err" class="form-err" role="alert" style="margin:6px 0 0"></p>
+<div class="btns" style="margin-top:10px"><button class="btn primary" type="submit">Kaydet</button><button id="proxy-reset" class="btn" type="button">Varsayılana dön</button></div>
+</form>
+</section>
+
+<section class="set">
+<div><h2>Arama motoru</h2><p>Adres olmayan girdiler bu motorda, yine aktarıcı üzerinden aranır.</p></div>
+<div class="field"><label class="sr" for="engine">Arama motoru</label>
+<select id="engine"><option value="brave">Brave Search</option><option value="startpage">Startpage</option><option value="bing">Bing</option></select></div>
+</section>
+
+<section class="set">
+<div><h2>Görünüm</h2><p>Sistem seçeneği, cihazının açık ya da koyu ayarını izler.</p></div>
+<div>
+<div class="seg" role="radiogroup" aria-label="Tema">
+<label><input type="radio" name="theme" value="dark"><span>Koyu</span></label>
+<label><input type="radio" name="theme" value="light"><span>Açık</span></label>
+<label><input type="radio" name="theme" value="system"><span>Sistem</span></label>
+</div>
+<div style="margin-top:22px">
+<label class="check"><input id="newtab" type="checkbox"><span>Siteleri yeni sekmede aç<small>Kapalıysa NexSearch'ün yerine açılır.</small></span></label>
+<label class="check"><input id="motion" type="checkbox"><span>Animasyonlar<small>Rota çizgisi ve geçişler.</small></span></label>
+</div>
+</div>
+</section>
+
+<section class="set">
+<div><h2>Bu tarayıcıdaki veriler</h2><p id="data-counts"></p></div>
+<div class="btns"><button id="wipe-hist" class="btn" type="button">Geçmişi temizle</button><button id="reset-favs" class="btn" type="button">Kısayolları sıfırla</button><button id="wipe-all" class="btn danger" type="button">Her şeyi sil</button></div>
+</section>
+</div></div>

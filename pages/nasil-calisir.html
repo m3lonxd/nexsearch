@@ -1,0 +1,44 @@
+title: Nasıl çalışır · NexSearch
+desc: NexSearch isteğini bir aktarıcı üzerinden nasıl yönlendirir, neyi gizler, neyi gizlemez.
+page: how
+---
+<header class="page-head"><div class="wrap">
+<h1>İstek senden değil, aktarıcıdan çıkar.</h1>
+<p>NexSearch bir arayüz; asıl işi bir web aktarıcısı (proxy) yapar. Aşağıda bir adresi açtığında olanlar sırasıyla anlatılıyor.</p>
+</div></header>
+
+<div class="wrap">
+<ol class="steps">
+<li><div><h3>Adresi ya da aramayı yazarsın</h3><p>İçinde boşluk olmayan ve nokta içeren girdiler site adresi sayılır: <code>wikipedia.org</code> gibi. Geri kalan her şey, Ayarlar'da seçtiğin arama motorunda (varsayılan Brave Search) aranır.</p></div></li>
+<li><div><h3>Tarayıcın adresi aktarıcıya iletir</h3><p>Hedef siteye doğrudan gitmezsin. Açılan bağlantı aktarıcının adresidir; gideceğin site ona parametre olarak verilir: <code>…workers.dev/?url=https%3A%2F%2Fwikipedia.org</code></p></div></li>
+<li><div><h3>Aktarıcı siteyi kendi adına ister</h3><p>Hedef site isteği aktarıcının sunucusundan gelmiş görür. Senin IP adresin, konumun ve internet sağlayıcın o siteye ulaşmaz.</p></div></li>
+<li><div><h3>Sayfa sana aktarıcı üzerinden döner</h3><p>Sayfa ve içindeki bağlantılar aktarıcı üzerinden gelir. Sayfada bir bağlantıya tıkladığında aktarıcı onu da açar ve gezinme aynı rota üzerinden sürer.</p></div></li>
+</ol>
+</div>
+
+<div class="wrap"><div class="split">
+<div>
+<h2>Neyi gizler</h2>
+<ul>
+<li><strong>IP adresini</strong> ziyaret ettiğin siteden.</li>
+<li><strong>Konumunu</strong>, en azından IP'den çıkarılan kısmını.</li>
+<li><strong>Ağ engellerini</strong>: okul ya da iş ağı bir siteyi alan adından engelliyorsa, aktarıcının adresi çoğu zaman açık kalır.</li>
+</ul>
+</div>
+<div>
+<h2>Neyi gizlemez</h2>
+<ul>
+<li><strong>Aktarıcıdan</strong>: aktarıcıyı işleten kişi hangi sayfaları açtığını görebilir. Varsayılan aktarıcı bir üçüncü tarafa ait; kendininkini Ayarlar'dan girebilirsin.</li>
+<li><strong>Giriş yaptığın hesaplardan</strong>: bir sitede oturum açarsan site seni hesabından tanır.</li>
+<li><strong>Tarayıcı izlerinden</strong>: çerezler ve tarayıcı parmak izi, IP gizlense de seni tanıtabilir.</li>
+</ul>
+</div>
+</div></div>
+
+<section class="section"><div class="wrap">
+<h2>Bilinen sınırlar</h2>
+<div class="prose" style="padding:0">
+<p>Bazı siteler aktarıcıları tanır ve engeller ya da doğrulama sorusu (CAPTCHA) gösterir. Ağır JavaScript kullanan uygulamalar, video oynatıcılar ve oturum açma ekranları aktarıcı üzerinden bozuk çalışabilir. Gerçek anonimlik gerekiyorsa Tor Browser daha güçlü bir seçenektir.</p>
+<p><a href="/">Ana sayfaya dön ve bir site aç</a></p>
+</div>
+</div></section>

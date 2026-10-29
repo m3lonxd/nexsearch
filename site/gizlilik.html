@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gizlilik · NexSearch</title>
+<meta name="description" content="NexSearch hangi verileri nerede tutar, kimler neyi görebilir.">
+<meta name="theme-color" content="#0e0d0b">
+<meta property="og:title" content="Gizlilik · NexSearch">
+<meta property="og:description" content="NexSearch hangi verileri nerede tutar, kimler neyi görebilir.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var s=JSON.parse(localStorage.getItem('nx_settings')||'{}');document.documentElement.dataset.theme=s.theme||'dark';if(s.animation===false)document.documentElement.classList.add('calm')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="privacy">
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h7c4 0 3-14 6-14s2 14 6 14h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9" r="3.4" fill="var(--accent)"/></svg><span>NexSearch</span></a>
+<nav class="nav" aria-label="Ana menü"><a href="/">Ara</a><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik" aria-current="page">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
+</div></header>
+<main id="icerik">
+<header class="page-head"><div class="wrap">
+<h1>Gizlilik</h1>
+<p class="meta">Son güncelleme: 29 Ekim 2026</p>
+</div></header>
+
+<div class="wrap"><article class="prose">
+<p class="summary">NexSearch'ün bir sunucusu, veritabanı ya da analitik aracı yok. Kısayolların, geçmişin ve ayarların yalnızca kendi tarayıcında durur.</p>
+
+<h2>Bu sitede saklananlar</h2>
+<p>Kısayolların, son açtığın 50 site ve ayarların tarayıcının <strong>localStorage</strong> deposunda tutulur. Bu veriler bize ya da başka bir yere gönderilmez. Arama sözcüklerin geçmişe yazılmaz. Hepsini <a href="/ayarlar">Ayarlar</a> sayfasından ya da tarayıcının site verilerini temizleyerek silebilirsin.</p>
+
+<h2>Aktarıcının görebildikleri</h2>
+<p>Bir site açtığında istek, Ayarlar'da tanımlı aktarıcıya gider. Varsayılan aktarıcı Cloudflare Workers üzerinde çalışan ve <strong>bir üçüncü tarafa ait</strong> bir hizmettir. Aktarıcıyı işleten kişi açtığın adresleri ve IP adresini görebilir. Bu hizmetin kayıt tutup tutmadığını NexSearch denetleyemez. Hassas bir iş yapıyorsan kendi aktarıcını kur ya da Tor Browser kullan.</p>
+
+<h2>Üçüncü taraf kaynaklar</h2>
+<ul>
+<li><strong>Vercel</strong>: siteyi barındırır; her sunucu gibi standart erişim kayıtları tutabilir.</li>
+<li><strong>Google Fonts</strong>: yazı tipleri buradan yüklenir; bu sırada Google tarayıcının IP adresini görür.</li>
+<li><strong>Arama motoru</strong>: arama yaptığında sözcükler aktarıcı üzerinden seçtiğin motora (Brave Search, Startpage ya da Bing) gider.</li>
+</ul>
+<p>Site ikonları için dış bir hizmet kullanılmaz; kısayollarda sitenin baş harfi gösterilir. Böylece hangi siteleri kaydettiğin başka bir şirkete iletilmez.</p>
+
+<h2>Çerezler</h2>
+<p>NexSearch çerez kullanmaz. Aktarıcı üzerinden açtığın siteler kendi çerezlerini koyabilir; bunlar o sitelerin politikasına tabidir.</p>
+</article></div>
+</main>
+<footer class="foot"><div class="wrap">
+<span>NexSearch. Kısayolların ve geçmişin yalnızca bu tarayıcıda saklanır.</span>
+<nav aria-label="Alt menü"><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
