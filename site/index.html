@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NexSearch · Görünmeden gez</title>
-<meta name="description" content="Siteleri ve aramaları bir aktarıcı üzerinden aç; hedef site senin IP adresini değil aktarıcınınkini görür.">
+<title>NexSearch · Aktarıcı üzerinden ara</title>
+<meta name="description" content="Web'de, görsellerde, haberlerde ve videolarda bir aktarıcı üzerinden ara; hedef site senin IP adresini değil aktarıcınınkini görür.">
 <meta name="theme-color" content="#0e0d0b">
-<meta property="og:title" content="NexSearch · Görünmeden gez">
-<meta property="og:description" content="Siteleri ve aramaları bir aktarıcı üzerinden aç; hedef site senin IP adresini değil aktarıcınınkini görür.">
+<meta property="og:title" content="NexSearch · Aktarıcı üzerinden ara">
+<meta property="og:description" content="Web'de, görsellerde, haberlerde ve videolarda bir aktarıcı üzerinden ara; hedef site senin IP adresini değil aktarıcınınkini görür.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -21,50 +21,58 @@
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="top"><div class="wrap">
 <a class="mark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h7c4 0 3-14 6-14s2 14 6 14h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9" r="3.4" fill="var(--accent)"/></svg><span>NexSearch</span></a>
+<button id="relay" class="status" type="button" data-state="wait"><i aria-hidden="true"></i><span>Aktarıcı</span></button>
 <nav class="nav" aria-label="Ana menü"><a href="/" aria-current="page">Ara</a><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
 </div></header>
 <main id="icerik">
-<section class="hero"><div class="wrap">
-<div class="hero-top">
-<h1>Görünmeden<br><span class="soft">gez.</span></h1>
-<p class="lede">Yazdığın adres önce aktarıcıya gider. Siteye aktarıcı bağlanır, sayfayı sana o getirir. Hedef site senin IP adresini görmez.</p>
-</div>
+<div class="wrap home">
+<h1 class="wordmark">Nex<span>Search</span></h1>
 
-<div class="route" aria-hidden="true">
-<svg viewBox="0 0 1000 156">
-<path class="direct" d="M340 124H660"/>
-<text class="t-direct" x="500" y="150" text-anchor="middle">doğrudan bağlantı yok</text>
-<path id="route-path" class="path" d="M10 124H340C410 124 420 40 490 40H510C580 40 590 124 660 124H990"/>
-<circle class="end" cx="10" cy="124" r="5"/>
-<circle class="node" cx="500" cy="40" r="8"/>
-<circle class="end" cx="990" cy="124" r="5"/>
-<circle id="packet" class="packet" cx="10" cy="124" r="6"/>
-<text x="10" y="104">sen</text>
-<text class="t-relay" x="500" y="18" text-anchor="middle">aktarıcı</text>
-<text id="route-target" class="t-target" x="990" y="104" text-anchor="end">hedef site</text>
-</svg>
+<form id="search" class="searchbox" role="search" autocomplete="off">
+<div class="bar">
+<svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<label class="sr" for="q">Ara ya da adres yaz</label>
+<input id="q" name="q" type="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" autocomplete="off"
+  placeholder="Ara ya da adres yaz" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" autofocus>
+<button id="clear-q" class="icon-btn" type="button" aria-label="Kutuyu temizle" hidden><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="engine-pick">
+<label class="sr" for="engine-q">Arama motoru</label>
+<select id="engine-q"></select>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
 </div>
-
-<form id="search" class="search" role="search" autocomplete="off">
-<label for="q">Adres ya da arama</label>
-<input id="q" name="q" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="Adres yaz ya da ara" autofocus>
-<button class="go" type="submit"><span class="go-label">Aktarıcıyla aç</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="go" type="submit"><span class="go-label">Ara</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+<ul id="suggest" class="suggest" role="listbox" aria-label="Öneriler" hidden></ul>
 </form>
-<div class="hint"><span id="mode" class="mode">adres ya da arama</span><span class="keys"><kbd>Ctrl</kbd> + <kbd>K</kbd> ile her sayfadan buraya dön</span></div>
-</div></section>
 
-<div class="wrap"><div class="deck">
-<section aria-labelledby="fav-h">
-<div class="deck-head"><h2 id="fav-h">Kısayollar</h2><span class="count"><span id="fav-count">0</span> site</span></div>
-<ul id="favs" class="rows"></ul>
-<button id="add-fav" class="add-row" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Kısayol ekle</button>
+<div class="under">
+<div class="verticals" role="group" aria-label="Arama türü">
+<button type="button" data-v="web" aria-pressed="true">Web</button>
+<button type="button" data-v="images" aria-pressed="false">Görseller</button>
+<button type="button" data-v="news" aria-pressed="false">Haberler</button>
+<button type="button" data-v="videos" aria-pressed="false">Videolar</button>
+</div>
+<span id="mode" class="mode" aria-live="polite"></span>
+</div>
+
+<div id="bangs" class="bangs" aria-label="Hızlı aramalar"></div>
+
+<section class="block" aria-labelledby="fav-h">
+<div class="block-head"><h2 id="fav-h">Kısayollar</h2><button id="edit-favs" class="text-btn" type="button" aria-pressed="false">Düzenle</button></div>
+<ul id="favs" class="tiles"></ul>
+</section>
+
+<div class="cols block">
+<section aria-labelledby="sq-h">
+<div class="block-head"><h2 id="sq-h">Son aramalar</h2><button id="clear-searches" class="text-btn" type="button" hidden>Temizle</button></div>
+<ul id="searches" class="list"></ul>
 </section>
 <section aria-labelledby="hist-h">
-<div class="deck-head"><h2 id="hist-h">Son açılanlar</h2><span class="count"><span id="hist-count">0</span> kayıt</span></div>
-<ul id="hist" class="hist"></ul>
-<p><button id="clear-hist" class="link-btn" type="button" hidden>Geçmişi temizle</button></p>
+<div class="block-head"><h2 id="hist-h">Son açılan siteler</h2><button id="clear-hist" class="text-btn" type="button" hidden>Temizle</button></div>
+<ul id="hist" class="list"></ul>
 </section>
-</div></div>
+</div>
+</div>
 
 <dialog id="fav-dialog" class="modal" aria-labelledby="fav-dlg-h">
 <form id="fav-form" novalidate>
@@ -79,7 +87,7 @@
 </dialog>
 </main>
 <footer class="foot"><div class="wrap">
-<span>NexSearch. Kısayolların ve geçmişin yalnızca bu tarayıcıda saklanır.</span>
+<span>NexSearch. Kısayolların, aramaların ve geçmişin yalnızca bu tarayıcıda saklanır.</span>
 <nav aria-label="Alt menü"><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
 </div></footer>
 <script src="/assets/app.js" defer></script>

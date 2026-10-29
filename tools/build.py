@@ -34,6 +34,7 @@ HEAD = """<!DOCTYPE html>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="top"><div class="wrap">
 <a class="mark" href="/">{mark}<span>NexSearch</span></a>
+<button id="relay" class="status" type="button" data-state="wait"><i aria-hidden="true"></i><span>Aktarıcı</span></button>
 <nav class="nav" aria-label="Ana menü">{nav}</nav>
 </div></header>
 <main id="icerik">
@@ -41,7 +42,7 @@ HEAD = """<!DOCTYPE html>
 
 FOOT = """</main>
 <footer class="foot"><div class="wrap">
-<span>NexSearch. Kısayolların ve geçmişin yalnızca bu tarayıcıda saklanır.</span>
+<span>NexSearch. Kısayolların, aramaların ve geçmişin yalnızca bu tarayıcıda saklanır.</span>
 <nav aria-label="Alt menü"><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
 </div></footer>
 <script src="/assets/app.js" defer></script>

@@ -21,6 +21,7 @@
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="top"><div class="wrap">
 <a class="mark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h7c4 0 3-14 6-14s2 14 6 14h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9" r="3.4" fill="var(--accent)"/></svg><span>NexSearch</span></a>
+<button id="relay" class="status" type="button" data-state="wait"><i aria-hidden="true"></i><span>Aktarıcı</span></button>
 <nav class="nav" aria-label="Ana menü"><a href="/">Ara</a><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik" aria-current="page">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
 </div></header>
 <main id="icerik">
@@ -30,10 +31,10 @@
 </div></header>
 
 <div class="wrap"><article class="prose">
-<p class="summary">NexSearch'ün bir sunucusu, veritabanı ya da analitik aracı yok. Kısayolların, geçmişin ve ayarların yalnızca kendi tarayıcında durur.</p>
+<p class="summary">NexSearch'ün bir sunucusu, veritabanı ya da analitik aracı yok. Kısayolların, son aramaların, geçmişin ve ayarların yalnızca kendi tarayıcında durur.</p>
 
 <h2>Bu sitede saklananlar</h2>
-<p>Kısayolların, son açtığın 50 site ve ayarların tarayıcının <strong>localStorage</strong> deposunda tutulur. Bu veriler bize ya da başka bir yere gönderilmez. Arama sözcüklerin geçmişe yazılmaz. Hepsini <a href="/ayarlar">Ayarlar</a> sayfasından ya da tarayıcının site verilerini temizleyerek silebilirsin.</p>
+<p>Kısayolların, son 30 araman, son açtığın 50 site ve ayarların tarayıcının <strong>localStorage</strong> deposunda tutulur. Bu veriler bize ya da başka bir yere gönderilmez. Hepsini <a href="/ayarlar">Ayarlar</a> sayfasından ya da tarayıcının site verilerini temizleyerek silebilirsin.</p>
 
 <h2>Aktarıcının görebildikleri</h2>
 <p>Bir site açtığında istek, Ayarlar'da tanımlı aktarıcıya gider. Varsayılan aktarıcı Cloudflare Workers üzerinde çalışan ve <strong>bir üçüncü tarafa ait</strong> bir hizmettir. Aktarıcıyı işleten kişi açtığın adresleri ve IP adresini görebilir. Bu hizmetin kayıt tutup tutmadığını NexSearch denetleyemez. Hassas bir iş yapıyorsan kendi aktarıcını kur ya da Tor Browser kullan.</p>
@@ -42,7 +43,9 @@
 <ul>
 <li><strong>Vercel</strong>: siteyi barındırır; her sunucu gibi standart erişim kayıtları tutabilir.</li>
 <li><strong>Google Fonts</strong>: yazı tipleri buradan yüklenir; bu sırada Google tarayıcının IP adresini görür.</li>
-<li><strong>Arama motoru</strong>: arama yaptığında sözcükler aktarıcı üzerinden seçtiğin motora (Brave Search, Startpage ya da Bing) gider.</li>
+<li><strong>Arama motoru</strong>: arama yaptığında sözcükler aktarıcı üzerinden seçtiğin motora (Bing ya da Brave) ya da kullandığın hızlı arama kısaltmasının sitesine gider.</li>
+<li><strong>Arama önerileri</strong>: kutuya yazarken yazdıkların aktarıcı üzerinden Google'ın öneri servisine gönderilir; Google isteği senin değil aktarıcının IP adresinden görür. Bunu <a href="/ayarlar">Ayarlar</a>'dan kapatabilirsin; kapalıyken öneriler yalnızca kendi geçmişinden gelir.</li>
+<li><strong>Aktarıcı göstergesi</strong>: her sayfa açılışında aktarıcı üzerinden Bing'in küçük ikon dosyası bir kez istenir ve yanıt süresi ölçülür. İstek içinde senin hakkında bir bilgi yoktur.</li>
 </ul>
 <p>Site ikonları için dış bir hizmet kullanılmaz; kısayollarda sitenin baş harfi gösterilir. Böylece hangi siteleri kaydettiğin başka bir şirkete iletilmez.</p>
 
@@ -51,7 +54,7 @@
 </article></div>
 </main>
 <footer class="foot"><div class="wrap">
-<span>NexSearch. Kısayolların ve geçmişin yalnızca bu tarayıcıda saklanır.</span>
+<span>NexSearch. Kısayolların, aramaların ve geçmişin yalnızca bu tarayıcıda saklanır.</span>
 <nav aria-label="Alt menü"><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
 </div></footer>
 <script src="/assets/app.js" defer></script>

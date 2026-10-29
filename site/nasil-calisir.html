@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nasıl çalışır · NexSearch</title>
-<meta name="description" content="NexSearch isteğini bir aktarıcı üzerinden nasıl yönlendirir, neyi gizler, neyi gizlemez.">
+<meta name="description" content="NexSearch aramalarını ve açtığın siteleri bir aktarıcı üzerinden nasıl yönlendirir; hızlı arama kısaltmaları ve klavye kısayolları.">
 <meta name="theme-color" content="#0e0d0b">
 <meta property="og:title" content="Nasıl çalışır · NexSearch">
-<meta property="og:description" content="NexSearch isteğini bir aktarıcı üzerinden nasıl yönlendirir, neyi gizler, neyi gizlemez.">
+<meta property="og:description" content="NexSearch aramalarını ve açtığın siteleri bir aktarıcı üzerinden nasıl yönlendirir; hızlı arama kısaltmaları ve klavye kısayolları.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -21,52 +21,80 @@
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="top"><div class="wrap">
 <a class="mark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h7c4 0 3-14 6-14s2 14 6 14h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9" r="3.4" fill="var(--accent)"/></svg><span>NexSearch</span></a>
+<button id="relay" class="status" type="button" data-state="wait"><i aria-hidden="true"></i><span>Aktarıcı</span></button>
 <nav class="nav" aria-label="Ana menü"><a href="/">Ara</a><a href="/nasil-calisir" aria-current="page">Nasıl çalışır</a><a href="/gizlilik">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
 </div></header>
 <main id="icerik">
 <header class="page-head"><div class="wrap">
-<h1>İstek senden değil, aktarıcıdan çıkar.</h1>
-<p>NexSearch bir arayüz; asıl işi bir web aktarıcısı (proxy) yapar. Aşağıda bir adresi açtığında olanlar sırasıyla anlatılıyor.</p>
+<h1>Nasıl çalışır</h1>
+<p>NexSearch bir arama arayüzü; sayfaları getirme işini bir web aktarıcısı (proxy) yapar. Hedef site isteği aktarıcıdan gelmiş görür, senin IP adresini görmez.</p>
 </div></header>
 
-<div class="wrap">
+<div class="wrap section">
+<h2>Bir arama yaptığında</h2>
 <ol class="steps">
-<li><div><h3>Adresi ya da aramayı yazarsın</h3><p>İçinde boşluk olmayan ve nokta içeren girdiler site adresi sayılır: <code>wikipedia.org</code> gibi. Geri kalan her şey, Ayarlar'da seçtiğin arama motorunda (varsayılan Brave Search) aranır.</p></div></li>
-<li><div><h3>Tarayıcın adresi aktarıcıya iletir</h3><p>Hedef siteye doğrudan gitmezsin. Açılan bağlantı aktarıcının adresidir; gideceğin site ona parametre olarak verilir: <code>…workers.dev/?url=https%3A%2F%2Fwikipedia.org</code></p></div></li>
-<li><div><h3>Aktarıcı siteyi kendi adına ister</h3><p>Hedef site isteği aktarıcının sunucusundan gelmiş görür. Senin IP adresin, konumun ve internet sağlayıcın o siteye ulaşmaz.</p></div></li>
-<li><div><h3>Sayfa sana aktarıcı üzerinden döner</h3><p>Sayfa ve içindeki bağlantılar aktarıcı üzerinden gelir. Sayfada bir bağlantıya tıkladığında aktarıcı onu da açar ve gezinme aynı rota üzerinden sürer.</p></div></li>
+<li><h3>Yazarsın</h3><p>Boşluk içermeyen ve <code>wikipedia.org</code> gibi bir alan adına benzeyen girdi site adresi sayılır. Geri kalan her şey seçili motorda (varsayılan Bing) aranır. Web, Görseller, Haberler ve Videolar sekmeleri aramayı ilgili bölüme gönderir.</p></li>
+<li><h3>Tarayıcın adresi aktarıcıya iletir</h3><p>Açılan bağlantı aktarıcının adresidir; gideceğin sayfa ona parametre olarak verilir: <code>…workers.dev/?url=https%3A%2F%2Fwww.bing.com%2Fsearch%3Fq%3D…</code></p></li>
+<li><h3>Aktarıcı sayfayı kendi adına ister</h3><p>Arama motoru ya da site, isteği aktarıcının sunucusundan gelmiş görür. Senin IP adresin, konumun ve internet sağlayıcın ona ulaşmaz.</p></li>
+<li><h3>Sonuçlar aktarıcı üzerinden döner</h3><p>Sonuç sayfası ve içindeki bağlantılar aktarıcı üzerinden gelir. Bir sonuca tıkladığında aktarıcı onu da açar.</p></li>
 </ol>
-</div>
 
-<div class="wrap"><div class="split">
+<h2 id="bangler">Hızlı arama kısaltmaları</h2>
+<p>Aramanın başına ya da sonuna bir kısaltma yazarsan arama doğrudan o sitede yapılır: <code>!yt lofi müzik</code>. Kısaltmayı tek başına yazarsan sitenin ana sayfası açılır.</p>
+<div class="table-wrap"><table class="bang-table">
+<thead><tr><th>Kısaltma</th><th>Site</th><th>Örnek</th></tr></thead>
+<tbody>
+<tr><td>!yt</td><td>YouTube</td><td>!yt lofi müzik</td></tr>
+<tr><td>!w</td><td>Vikipedi (Türkçe)</td><td>!w Mimar Sinan</td></tr>
+<tr><td>!we</td><td>Wikipedia (İngilizce)</td><td>!we Byzantine Empire</td></tr>
+<tr><td>!gh</td><td>GitHub depoları</td><td>!gh fastapi</td></tr>
+<tr><td>!r</td><td>Reddit</td><td>!r klavye önerisi</td></tr>
+<tr><td>!x</td><td>X</td><td>!x deprem</td></tr>
+<tr><td>!so</td><td>Stack Overflow</td><td>!so python async</td></tr>
+<tr><td>!mdn</td><td>MDN Web Docs</td><td>!mdn flexbox</td></tr>
+<tr><td>!npm</td><td>npm paketleri</td><td>!npm date picker</td></tr>
+<tr><td>!m</td><td>Harita (OpenStreetMap)</td><td>!m Kadıköy</td></tr>
+<tr><td>!t</td><td>Google Çeviri (Türkçeye)</td><td>!t good morning</td></tr>
+<tr><td>!a</td><td>Amazon Türkiye</td><td>!a kulaklık</td></tr>
+<tr><td>!bing, !brave</td><td>Seçili motor yerine bu motorda ara</td><td>!brave hava durumu</td></tr>
+</tbody>
+</table></div>
+
+<h2>Klavye</h2>
+<dl class="keys-list">
+<dt><kbd>/</kbd> ya da <kbd>Ctrl</kbd> + <kbd>K</kbd></dt><dd>Arama kutusuna geç. Başka sayfadaysan ana sayfaya döner.</dd>
+<dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Önerilerde gezin; <kbd>Enter</kbd> seçileni açar.</dd>
+<dt><kbd>Tab</kbd></dt><dd>Seçili öneriyi aramadan kutuya yaz, üzerine eklemeye devam et.</dd>
+<dt><kbd>Esc</kbd></dt><dd>Önerileri kapat.</dd>
+</dl>
+
+<h2>Neyi gizler, neyi gizlemez</h2>
+<div class="split">
 <div>
-<h2>Neyi gizler</h2>
+<h3>Gizler</h3>
 <ul>
-<li><strong>IP adresini</strong> ziyaret ettiğin siteden.</li>
+<li><strong>IP adresini</strong> arama motorundan ve ziyaret ettiğin siteden.</li>
 <li><strong>Konumunu</strong>, en azından IP'den çıkarılan kısmını.</li>
 <li><strong>Ağ engellerini</strong>: okul ya da iş ağı bir siteyi alan adından engelliyorsa, aktarıcının adresi çoğu zaman açık kalır.</li>
 </ul>
 </div>
 <div>
-<h2>Neyi gizlemez</h2>
+<h3>Gizlemez</h3>
 <ul>
 <li><strong>Aktarıcıdan</strong>: aktarıcıyı işleten kişi hangi sayfaları açtığını görebilir. Varsayılan aktarıcı bir üçüncü tarafa ait; kendininkini Ayarlar'dan girebilirsin.</li>
 <li><strong>Giriş yaptığın hesaplardan</strong>: bir sitede oturum açarsan site seni hesabından tanır.</li>
 <li><strong>Tarayıcı izlerinden</strong>: çerezler ve tarayıcı parmak izi, IP gizlense de seni tanıtabilir.</li>
 </ul>
 </div>
-</div></div>
-
-<section class="section"><div class="wrap">
-<h2>Bilinen sınırlar</h2>
-<div class="prose" style="padding:0">
-<p>Bazı siteler aktarıcıları tanır ve engeller ya da doğrulama sorusu (CAPTCHA) gösterir. Ağır JavaScript kullanan uygulamalar, video oynatıcılar ve oturum açma ekranları aktarıcı üzerinden bozuk çalışabilir. Gerçek anonimlik gerekiyorsa Tor Browser daha güçlü bir seçenektir.</p>
-<p><a href="/">Ana sayfaya dön ve bir site aç</a></p>
 </div>
-</div></section>
+
+<h2>Bilinen sınırlar</h2>
+<p>Bazı siteler aktarıcıları tanır ve engeller ya da doğrulama sorusu (CAPTCHA) gösterir; Brave arama bunu zaman zaman yapıyor, Bing şu an sorunsuz. Ağır JavaScript kullanan uygulamalar, video oynatıcılar ve oturum açma ekranları aktarıcı üzerinden bozuk çalışabilir. Gerçek anonimlik gerekiyorsa Tor Browser daha güçlü bir seçenektir.</p>
+<p>Üst çubuktaki gösterge aktarıcının yanıt süresini ölçer; tıklayınca yeniden ölçer.</p>
+</div>
 </main>
 <footer class="foot"><div class="wrap">
-<span>NexSearch. Kısayolların ve geçmişin yalnızca bu tarayıcıda saklanır.</span>
+<span>NexSearch. Kısayolların, aramaların ve geçmişin yalnızca bu tarayıcıda saklanır.</span>
 <nav aria-label="Alt menü"><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
 </div></footer>
 <script src="/assets/app.js" defer></script>

@@ -21,6 +21,7 @@
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="top"><div class="wrap">
 <a class="mark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h7c4 0 3-14 6-14s2 14 6 14h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9" r="3.4" fill="var(--accent)"/></svg><span>NexSearch</span></a>
+<button id="relay" class="status" type="button" data-state="wait"><i aria-hidden="true"></i><span>Aktarıcı</span></button>
 <nav class="nav" aria-label="Ana menü"><a href="/">Ara</a><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik">Gizlilik</a><a href="/ayarlar" aria-current="page">Ayarlar</a></nav>
 </div></header>
 <main id="icerik">
@@ -40,13 +41,13 @@
 </section>
 
 <section class="set">
-<div><h2>Arama motoru</h2><p>Adres olmayan girdiler bu motorda, yine aktarıcı üzerinden aranır.</p></div>
+<div><h2>Arama motoru</h2><p>Adres olmayan girdiler bu motorda, yine aktarıcı üzerinden aranır. Bing aktarıcıyla sorunsuz çalışıyor; Brave zaman zaman robot doğrulaması isteyebilir.</p></div>
 <div class="field"><label class="sr" for="engine">Arama motoru</label>
-<select id="engine"><option value="brave">Brave Search</option><option value="startpage">Startpage</option><option value="bing">Bing</option></select></div>
+<select id="engine"></select></div>
 </section>
 
 <section class="set">
-<div><h2>Görünüm</h2><p>Sistem seçeneği, cihazının açık ya da koyu ayarını izler.</p></div>
+<div><h2>Görünüm ve davranış</h2><p>Sistem seçeneği, cihazının açık ya da koyu ayarını izler.</p></div>
 <div>
 <div class="seg" role="radiogroup" aria-label="Tema">
 <label><input type="radio" name="theme" value="dark"><span>Koyu</span></label>
@@ -54,20 +55,21 @@
 <label><input type="radio" name="theme" value="system"><span>Sistem</span></label>
 </div>
 <div style="margin-top:22px">
+<label class="check"><input id="suggest" type="checkbox"><span>Arama önerileri<small>Yazdıkların aktarıcı üzerinden Google öneri servisine gider. Kapalıyken yalnızca kendi geçmişinden öneri gelir.</small></span></label>
 <label class="check"><input id="newtab" type="checkbox"><span>Siteleri yeni sekmede aç<small>Kapalıysa NexSearch'ün yerine açılır.</small></span></label>
-<label class="check"><input id="motion" type="checkbox"><span>Animasyonlar<small>Rota çizgisi ve geçişler.</small></span></label>
+<label class="check"><input id="motion" type="checkbox"><span>Animasyonlar<small>Kutucuk ve bildirim geçişleri.</small></span></label>
 </div>
 </div>
 </section>
 
 <section class="set">
 <div><h2>Bu tarayıcıdaki veriler</h2><p id="data-counts"></p></div>
-<div class="btns"><button id="wipe-hist" class="btn" type="button">Geçmişi temizle</button><button id="reset-favs" class="btn" type="button">Kısayolları sıfırla</button><button id="wipe-all" class="btn danger" type="button">Her şeyi sil</button></div>
+<div class="btns"><button id="wipe-searches" class="btn" type="button">Aramaları temizle</button><button id="wipe-hist" class="btn" type="button">Site geçmişini temizle</button><button id="reset-favs" class="btn" type="button">Kısayolları sıfırla</button><button id="wipe-all" class="btn danger" type="button">Her şeyi sil</button></div>
 </section>
 </div></div>
 </main>
 <footer class="foot"><div class="wrap">
-<span>NexSearch. Kısayolların ve geçmişin yalnızca bu tarayıcıda saklanır.</span>
+<span>NexSearch. Kısayolların, aramaların ve geçmişin yalnızca bu tarayıcıda saklanır.</span>
 <nav aria-label="Alt menü"><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
 </div></footer>
 <script src="/assets/app.js" defer></script>
