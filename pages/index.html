@@ -3,7 +3,10 @@ desc: Web'de, görsellerde, haberlerde ve videolarda bir aktarıcı üzerinden a
 page: home
 ---
 <div class="wrap home">
-<h1 class="wordmark">Nex<span>Search</span></h1>
+<div class="hero">
+<h1>Aramanı aktarıcıdan geçir.</h1>
+<p>Hedef site senin IP adresini değil, aktarıcının adresini görür.</p>
+</div>
 
 <form id="search" class="searchbox" role="search" autocomplete="off">
 <div class="bar">
@@ -34,20 +37,22 @@ page: home
 
 <div id="bangs" class="bangs" aria-label="Hızlı aramalar"></div>
 
+<div class="dash">
 <section class="block" aria-labelledby="fav-h">
 <div class="block-head"><h2 id="fav-h">Kısayollar</h2><button id="edit-favs" class="text-btn" type="button" aria-pressed="false">Düzenle</button></div>
-<ul id="favs" class="tiles"></ul>
+<ul id="favs" class="tiles" aria-busy="true"><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li></ul>
 </section>
 
-<div class="cols block">
-<section aria-labelledby="sq-h">
+<div class="side">
+<section class="block" aria-labelledby="sq-h">
 <div class="block-head"><h2 id="sq-h">Son aramalar</h2><button id="clear-searches" class="text-btn" type="button" hidden>Temizle</button></div>
-<ul id="searches" class="list"></ul>
+<ul id="searches" class="list"><li class="skel-row" aria-hidden="true"><span></span></li><li class="skel-row" aria-hidden="true"><span></span></li><li class="skel-row" aria-hidden="true"><span></span></li></ul>
 </section>
-<section aria-labelledby="hist-h">
+<section class="block" aria-labelledby="hist-h">
 <div class="block-head"><h2 id="hist-h">Son açılan siteler</h2><button id="clear-hist" class="text-btn" type="button" hidden>Temizle</button></div>
-<ul id="hist" class="list"></ul>
+<ul id="hist" class="list"><li class="skel-row" aria-hidden="true"><span></span></li><li class="skel-row" aria-hidden="true"><span></span></li><li class="skel-row" aria-hidden="true"><span></span></li></ul>
 </section>
+</div>
 </div>
 </div>
 

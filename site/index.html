@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NexSearch · Aktarıcı üzerinden ara</title>
 <meta name="description" content="Web'de, görsellerde, haberlerde ve videolarda bir aktarıcı üzerinden ara; hedef site senin IP adresini değil aktarıcınınkini görür.">
-<meta name="theme-color" content="#05070a">
+<meta name="theme-color" content="#06080c">
 <meta property="og:title" content="NexSearch · Aktarıcı üzerinden ara">
 <meta property="og:description" content="Web'de, görsellerde, haberlerde ve videolarda bir aktarıcı üzerinden ara; hedef site senin IP adresini değil aktarıcınınkini görür.">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -14,19 +14,23 @@
 <script>try{var s=JSON.parse(localStorage.getItem('nx_settings')||'{}');document.documentElement.dataset.theme=s.theme||'dark';if(s.animation===false)document.documentElement.classList.add('calm')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body data-page="home">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="skip" href="#icerik">İçeriğe geç</a>
-<header class="top"><div class="wrap">
+<header class="top"><div class="wrap"><div class="dock">
 <a class="mark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h7c4 0 3-14 6-14s2 14 6 14h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9" r="3.4" fill="var(--accent)"/></svg><span>NexSearch</span></a>
 <button id="relay" class="status" type="button" data-state="wait"><i aria-hidden="true"></i><span>Aktarıcı</span></button>
 <nav class="nav" aria-label="Ana menü"><a href="/" aria-current="page">Ara</a><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
-</div></header>
+</div></div></header>
 <main id="icerik">
 <div class="wrap home">
-<h1 class="wordmark">Nex<span>Search</span></h1>
+<div class="hero">
+<h1>Aramanı aktarıcıdan geçir.</h1>
+<p>Hedef site senin IP adresini değil, aktarıcının adresini görür.</p>
+</div>
 
 <form id="search" class="searchbox" role="search" autocomplete="off">
 <div class="bar">
@@ -57,20 +61,22 @@
 
 <div id="bangs" class="bangs" aria-label="Hızlı aramalar"></div>
 
+<div class="dash">
 <section class="block" aria-labelledby="fav-h">
 <div class="block-head"><h2 id="fav-h">Kısayollar</h2><button id="edit-favs" class="text-btn" type="button" aria-pressed="false">Düzenle</button></div>
-<ul id="favs" class="tiles"></ul>
+<ul id="favs" class="tiles" aria-busy="true"><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li></ul>
 </section>
 
-<div class="cols block">
-<section aria-labelledby="sq-h">
+<div class="side">
+<section class="block" aria-labelledby="sq-h">
 <div class="block-head"><h2 id="sq-h">Son aramalar</h2><button id="clear-searches" class="text-btn" type="button" hidden>Temizle</button></div>
-<ul id="searches" class="list"></ul>
+<ul id="searches" class="list"><li class="skel-row" aria-hidden="true"><span></span></li><li class="skel-row" aria-hidden="true"><span></span></li><li class="skel-row" aria-hidden="true"><span></span></li></ul>
 </section>
-<section aria-labelledby="hist-h">
+<section class="block" aria-labelledby="hist-h">
 <div class="block-head"><h2 id="hist-h">Son açılan siteler</h2><button id="clear-hist" class="text-btn" type="button" hidden>Temizle</button></div>
-<ul id="hist" class="list"></ul>
+<ul id="hist" class="list"><li class="skel-row" aria-hidden="true"><span></span></li><li class="skel-row" aria-hidden="true"><span></span></li><li class="skel-row" aria-hidden="true"><span></span></li></ul>
 </section>
+</div>
 </div>
 </div>
 

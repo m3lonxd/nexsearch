@@ -18,7 +18,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#05070a">
+<meta name="theme-color" content="#06080c">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -27,16 +27,17 @@ HEAD = """<!DOCTYPE html>
 <script>try{{var s=JSON.parse(localStorage.getItem('nx_settings')||'{{}}');document.documentElement.dataset.theme=s.theme||'dark';if(s.animation===false)document.documentElement.classList.add('calm')}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body data-page="{page}">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="skip" href="#icerik">İçeriğe geç</a>
-<header class="top"><div class="wrap">
+<header class="top"><div class="wrap"><div class="dock">
 <a class="mark" href="/">{mark}<span>NexSearch</span></a>
 <button id="relay" class="status" type="button" data-state="wait"><i aria-hidden="true"></i><span>Aktarıcı</span></button>
 <nav class="nav" aria-label="Ana menü">{nav}</nav>
-</div></header>
+</div></div></header>
 <main id="icerik">
 """
 

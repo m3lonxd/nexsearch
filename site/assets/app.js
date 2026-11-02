@@ -318,7 +318,7 @@ function initHome() {
   clearBtn.addEventListener('click', () => { q.value = ''; closeSuggest(); updateMode(); q.focus(); });
 
   /* ── Öneriler ── */
-  let items = [], active = -1, reqId = 0, ctl = null, debounce;
+  let items = [], active = -1, reqId = 0, ctl = null, debounce, pending = false;
   const cache = new Map();
 
   function hideBox() {
@@ -327,7 +327,7 @@ function initHome() {
     q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant');
   }
   function closeSuggest() {
-    reqId++; clearTimeout(debounce); // yolda olan uzak öneriler kutuyu yeniden açmasın
+    reqId++; clearTimeout(debounce); pending = false; // yolda olan uzak öneriler kutuyu yeniden açmasın
     items = []; hideBox();
   }
 
@@ -341,7 +341,7 @@ function initHome() {
 
   function render(typed) {
     box.replaceChildren();
-    if (!items.length) { hideBox(); return; }
+    if (!items.length && !pending) { hideBox(); return; }
     items.forEach((it, i) => {
       const li = el('li', { id: 'sg-' + i, role: 'option', 'aria-selected': String(i === active), 'data-i': i, class: it.type });
       if (it.type === 'bang') {
@@ -355,6 +355,7 @@ function initHome() {
       }
       box.append(li);
     });
+    if (pending) for (let k = 0; k < (items.length ? 2 : 3); k++) box.append(el('li', { class: 'skel-line', 'aria-hidden': 'true' }));
     box.hidden = false;
     form.classList.add('open');
     q.setAttribute('aria-expanded', 'true');
@@ -407,14 +408,17 @@ function initHome() {
     const typed = q.value;
     const id = ++reqId;
     active = -1;
+    pending = false;
     items = localItems(typed);
     render(typed);
     const t = typed.trim();
     clearTimeout(debounce);
     if (!settings.suggest || !t || t.startsWith('!') || looksLikeAddress(t)) return;
     debounce = setTimeout(async () => {
+      if (!cache.has(lower(t))) { pending = true; render(typed); }
       const list = await remote(typed);
       if (id !== reqId) return; // bu arada kullanıcı yazmaya devam etti
+      pending = false;
       const have = new Set(items.map(i => lower(i.text)));
       have.add(lower(t));
       const extra = list.filter(s => !have.has(lower(s))).map(s => ({ type: 'search', text: s }));
@@ -496,13 +500,16 @@ function initHome() {
       favList.append(el('li', { class: 'tile' },
         el('button', { class: 'tile-go', type: 'button', 'data-i': i, title: f.url },
           el('span', { class: 'ico', 'aria-hidden': 'true', text: (f.name.trim()[0] || '?').toLocaleUpperCase('tr') }),
-          el('span', { class: 'tile-name', text: f.name }),
-          el('span', { class: 'tile-host', text: hostOf(f.url) })),
+          el('span', { class: 'tile-text' },
+            el('span', { class: 'tile-name', text: f.name }),
+            el('span', { class: 'tile-host', text: hostOf(f.url) }))),
         el('button', { class: 'tile-del', type: 'button', 'data-del': i, 'aria-label': f.name + ' kısayolunu kaldır' }, icon('x'))));
     });
     favList.append(el('li', { class: 'tile tile-add' },
       el('button', { class: 'tile-go', type: 'button', id: 'add-fav' },
-        el('span', { class: 'ico', 'aria-hidden': 'true' }, icon('plus')), el('span', { class: 'tile-name', text: 'Ekle' }))));
+        el('span', { class: 'ico', 'aria-hidden': 'true' }, icon('plus')),
+        el('span', { class: 'tile-text' }, el('span', { class: 'tile-name', text: 'Ekle' })))));
+    favList.removeAttribute('aria-busy');
     editBtn.hidden = !favs.length;
     if (!favs.length) setEditing(false);
   }
@@ -666,9 +673,89 @@ function initSettings() {
   });
 }
 
+/* ═════════ CAM EFEKTLERİ ═════════
+   Kayan hap göstergesi ve imleç ışığı/eğilmesi. Hareket kapalıysa ya da
+   azaltılmışsa hiçbiri çalışmaz; arayüz efektsiz de eksiksiz kullanılır. */
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const motionOn = () => !reduceMotion.matches && !document.documentElement.classList.contains('calm');
+
+function slidingPill(box, items, isActive, cls) {
+  const pill = el('i', { class: 'pill ' + (cls || ''), 'aria-hidden': 'true' });
+  box.prepend(pill);
+  let first = true;
+  function moveTo(t) {
+    if (!t) { pill.style.opacity = '0'; return; }
+    pill.style.opacity = '1';
+    pill.style.setProperty('--x', t.offsetLeft + 'px');
+    pill.style.setProperty('--y', t.offsetTop + 'px');
+    pill.style.setProperty('--w', t.offsetWidth + 'px');
+    pill.style.setProperty('--h', t.offsetHeight + 'px');
+    box.classList.add('has-pill');
+  }
+  const current = () => items().find(isActive);
+  const sync = () => {
+    if (first) pill.classList.add('no-anim');
+    moveTo(current());
+    if (first) { pill.getBoundingClientRect(); pill.classList.remove('no-anim'); first = false; }
+  };
+  sync();
+  if (document.fonts?.ready) document.fonts.ready.then(() => { first = true; sync(); });
+  addEventListener('resize', () => { first = true; sync(); });
+  return { sync, moveTo, current };
+}
+
+function initPills() {
+  const nav = document.querySelector('.nav');
+  if (nav) {
+    const p = slidingPill(nav, () => [...nav.querySelectorAll('a')], a => a.getAttribute('aria-current') === 'page');
+    nav.addEventListener('pointerover', e => { const a = e.target.closest('a'); if (a && motionOn()) p.moveTo(a); });
+    nav.addEventListener('focusin', e => { const a = e.target.closest('a'); if (a) p.moveTo(a); });
+    nav.addEventListener('pointerleave', () => p.moveTo(p.current()));
+    nav.addEventListener('focusout', () => p.moveTo(p.current()));
+  }
+  const vert = document.querySelector('.verticals');
+  if (vert) {
+    const p = slidingPill(vert, () => [...vert.querySelectorAll('button')], b => b.getAttribute('aria-pressed') === 'true', 'accent');
+    new MutationObserver(() => p.sync()).observe(vert, { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] });
+  }
+}
+
+function initGlow() {
+  if (!matchMedia('(hover: hover)').matches) return;
+  let raf = 0, ev = null;
+  const SEL = '.tile-go, .list, .panel, .btn, .bar, .dock, .table-wrap';
+  document.addEventListener('pointermove', e => {
+    if (!motionOn()) return;
+    ev = e;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const t = ev.target.closest?.(SEL);
+      if (!t) return;
+      const r = t.getBoundingClientRect();
+      const x = ev.clientX - r.left, y = ev.clientY - r.top;
+      t.style.setProperty('--mx', x + 'px');
+      t.style.setProperty('--my', y + 'px');
+      if (t.classList.contains('tile-go')) {
+        t.classList.add('tracking');
+        t.style.setProperty('--ry', ((x / r.width - .5) * 8).toFixed(2) + 'deg');
+        t.style.setProperty('--rx', ((.5 - y / r.height) * 8).toFixed(2) + 'deg');
+      }
+    });
+  }, { passive: true });
+  document.addEventListener('pointerout', e => {
+    const t = e.target.closest?.('.tile-go');
+    if (!t || t.contains(e.relatedTarget)) return;
+    t.classList.remove('tracking');
+    t.style.removeProperty('--rx'); t.style.removeProperty('--ry');
+  });
+}
+
 /* ── Başlat ── */
 applyPrefs();
 const page = document.body.dataset.page;
 if (page === 'home') initHome();
 if (page === 'settings') initSettings();
+initPills();
+initGlow();
 pingRelay();
