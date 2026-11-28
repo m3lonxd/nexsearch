@@ -1,2 +1,5 @@
 .vercel
 orig/
+.claude/
+proxy/.wrangler/
+proxy/node_modules/
