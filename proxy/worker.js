@@ -250,6 +250,23 @@ function rewriteHtml(res, target, headers) {
   return rw.transform(new Response(res.body, { status: res.status, statusText: res.statusText, headers }));
 }
 
+/* ── Güvenlik kaydı ──
+   Yalnızca sayfa açılışları (belge istekleri) kaydedilir: IP, ülke, hedefin alan adı, durum.
+   Tam adres ve arama sözcükleri yazılmaz. Kayıtlar Cloudflare Workers Logs'ta durur
+   (Cloudflare panosu > Workers > nexsearch-proxy > Logs); saklama süresini Cloudflare belirler. */
+function logVisit(request, target, status) {
+  const dest = request.headers.get('sec-fetch-dest');
+  if (dest && dest !== 'document' && dest !== 'iframe') return;
+  console.log(JSON.stringify({
+    event: 'visit',
+    ip: request.headers.get('cf-connecting-ip') || null,
+    country: request.cf?.country || null,
+    asn: request.cf?.asn || null,
+    host: target.hostname,
+    status,
+  }));
+}
+
 /* ── Ana işleyici ── */
 
 async function proxy(request, target) {
@@ -297,6 +314,7 @@ async function proxy(request, target) {
     return new Response(null, { status: res.status, headers });
   }
   if (type.includes('text/html') || type.includes('application/xhtml')) {
+    logVisit(request, target, res.status);
     return rewriteHtml(res, target, headers);
   }
   if (type.includes('text/css')) {

@@ -2,3 +2,8 @@ name = "nexsearch-proxy"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
+
+# Güvenlik kaydı (worker.js > logVisit) Workers Logs'a yazılır.
+[observability]
+enabled = true
+head_sampling_rate = 1
