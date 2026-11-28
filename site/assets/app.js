@@ -4,11 +4,23 @@
 
 'use strict';
 
-const DEFAULT_PROXY = 'https://proxy.ikunbeautiful.workers.dev/?url=';
+/* Kendi aktarıcımız: proxy/worker.js (Cloudflare Worker). */
+const DEFAULT_PROXY = 'https://nexsearch-proxy.workers.dev/?url=';
+/* Artık çalışmayan eski varsayılanlar; kayıtlı ayarda bunlar varsa yenisine geçilir. */
+const RETIRED_PROXIES = ['https://proxy.ikunbeautiful.workers.dev/?url='];
 
-/* Aktarıcı üzerinden test edildi (29 Ekim 2026): Bing sonuç veriyor, Brave zaman zaman
-   doğrulama sayfası gösteriyor, Startpage aktarıcıyı engelliyor. */
+/* Aktarıcı üzerinden test edildi (28 Kasım 2026): DuckDuckGo'nun JavaScript'siz sürümü
+   sorunsuz sonuç veriyor; Bing ve Brave tarayıcıdan gelen isteklerde robot doğrulaması
+   gösterebiliyor. DuckDuckGo HTML'nin görsel/haber/video bölümü olmadığı için bu
+   sekmeler Bing'e gider. */
 const ENGINES = {
+  ddg: {
+    name: 'DuckDuckGo',
+    web: 'https://html.duckduckgo.com/html/?q=',
+    images: 'https://www.bing.com/images/search?q=',
+    news: 'https://www.bing.com/news/search?q=',
+    videos: 'https://www.bing.com/videos/search?q=',
+  },
   bing: {
     name: 'Bing',
     web: 'https://www.bing.com/search?q=',
@@ -57,9 +69,9 @@ const DEFAULT_FAVS = [
 ];
 
 const DEFAULT_SETTINGS = {
-  v: 2,
+  v: 3,
   proxyUrl: DEFAULT_PROXY,
-  engine: 'bing',
+  engine: 'ddg',
   newTab: true,
   animation: true,
   suggest: true,
@@ -94,8 +106,13 @@ function loadSearches() {
 const storedSettings = store.get('nx_settings', {}) || {};
 let settings = Object.assign({}, DEFAULT_SETTINGS, storedSettings);
 /* Eski sürümün varsayılanı Brave idi; aktarıcıda doğrulama istediği için Bing'e geçir. */
-if (storedSettings.v !== 2 && (settings.engine === 'brave' || settings.engine === 'startpage')) settings.engine = 'bing';
-if (!ENGINES[settings.engine]) settings.engine = 'bing';
+if ((storedSettings.v || 0) < 3) {
+  /* v2 ve öncesi: varsayılan motor aktarıcıda doğrulama istiyor, DuckDuckGo'ya geç. */
+  if (['bing', 'brave', 'startpage'].includes(settings.engine)) settings.engine = 'ddg';
+  settings.v = 3;
+}
+if (RETIRED_PROXIES.includes((settings.proxyUrl || '').trim())) settings.proxyUrl = DEFAULT_PROXY;
+if (!ENGINES[settings.engine]) settings.engine = 'ddg';
 let favs = loadList('nx_favs', DEFAULT_FAVS.slice()).map(f => ({ name: String(f.name || hostOf(f.url)).slice(0, 40), url: f.url }));
 let history = loadList('nx_hist', []);
 let searches = loadSearches();
@@ -198,7 +215,7 @@ function resolveInput(raw, vertical = 'web') {
     const url = /^https?:\/\//i.test(s) ? s : 'https://' + s;
     return isWebUrl(url) ? { url, label: hostOf(url), kind: 'site' } : null;
   }
-  const eng = ENGINES[settings.engine] || ENGINES.bing;
+  const eng = ENGINES[settings.engine] || ENGINES.ddg;
   return { url: (eng[vertical] || eng.web) + encodeURIComponent(s), label: s, kind: 'search', query: s, vertical };
 }
 
@@ -230,7 +247,25 @@ function go(target) {
   }
 }
 
-/* ── Aktarıcı durumu (üst çubuk, her sayfada) ── */
+/* ── Aktarıcı durumu (üst çubuk, her sayfada) ──
+   Önce aktarıcının /health ucuna, olmazsa aktarıcı üzerinden küçük bir dosyaya CORS ile
+   bakılır; böylece 503 gibi hata yanıtları "çalışıyor" sanılmaz. Aktarıcı CORS
+   desteklemiyorsa yanıtın durumu okunamaz; yalnızca ulaşılabildiği söylenir. */
+async function probeRelay(signal) {
+  const opts = { cache: 'no-store', signal, referrerPolicy: 'no-referrer' };
+  const p = (settings.proxyUrl || DEFAULT_PROXY).trim();
+  try {
+    const res = await fetch(new URL('/health', p).href, opts);
+    if (res.ok && (await res.json().catch(() => null))?.ok === true) return 'ok';
+  } catch (err) { if (signal.aborted) throw err; }
+  try {
+    const res = await fetch(proxied(PING_TARGET + '?_=' + Date.now()), opts);
+    return res.ok ? 'ok' : 'down';
+  } catch (err) { if (signal.aborted) throw err; }
+  await fetch(proxied(PING_TARGET + '?_=' + Date.now()), { ...opts, mode: 'no-cors' });
+  return 'unverified';
+}
+
 async function pingRelay() {
   const b = document.getElementById('relay');
   if (!b) return;
@@ -240,17 +275,21 @@ async function pingRelay() {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 8000);
   const t0 = performance.now();
-  try {
-    await fetch(proxied(PING_TARGET + '?_=' + Date.now()), { mode: 'no-cors', cache: 'no-store', signal: ctl.signal, referrerPolicy: 'no-referrer' });
-    const ms = Math.round(performance.now() - t0);
-    b.dataset.state = ms < 1500 ? 'ok' : 'slow';
+  let result;
+  try { result = await probeRelay(ctl.signal); } catch { result = 'unreachable'; } finally { clearTimeout(timer); }
+  const ms = Math.round(performance.now() - t0);
+  if (result === 'ok' || result === 'unverified') {
+    b.dataset.state = result === 'ok' && ms < 1500 ? 'ok' : 'slow';
     txt.textContent = 'Aktarıcı ' + ms + ' ms';
-    b.title = (ms < 1500 ? 'Aktarıcı çalışıyor' : 'Aktarıcı yavaş yanıt veriyor') + '. Tekrar ölçmek için tıkla.';
-  } catch {
+    b.title = (result === 'unverified'
+      ? 'Aktarıcıya ulaşıldı ama çalıştığı doğrulanamadı (CORS desteklemiyor)'
+      : ms < 1500 ? 'Aktarıcı çalışıyor' : 'Aktarıcı yavaş yanıt veriyor') + '. Tekrar ölçmek için tıkla.';
+  } else {
     b.dataset.state = 'down';
-    txt.textContent = 'Aktarıcı yanıt vermiyor';
-    b.title = 'Aktarıcıya ulaşılamadı. Ayarlardan başka bir aktarıcı girebilirsin. Tekrar denemek için tıkla.';
-  } finally { clearTimeout(timer); }
+    txt.textContent = result === 'down' ? 'Aktarıcı hata veriyor' : 'Aktarıcı yanıt vermiyor';
+    b.title = (result === 'down' ? 'Aktarıcı yanıt veriyor ama sayfaları açamıyor (ör. kotası dolmuş).' : 'Aktarıcıya ulaşılamadı.')
+      + ' Ayarlardan başka bir aktarıcı girebilirsin. Tekrar denemek için tıkla.';
+  }
 }
 document.getElementById('relay')?.addEventListener('click', pingRelay);
 
@@ -603,7 +642,8 @@ function initHome() {
   renderFavs(); renderSearches(); renderHistory(); updateMode();
   const params = new URLSearchParams(location.search);
   if (params.get('q')) { q.value = params.get('q'); updateMode(); }
-  if (params.has('odak') || params.get('q')) q.focus();
+  /* autofocus yerine: sayfayı kaydırmadan odaklan; dokunmatikte klavyeyi kendiliğinden açma. */
+  if (params.has('odak') || params.get('q') || matchMedia('(hover: hover) and (pointer: fine)').matches) q.focus({ preventScroll: true });
 }
 
 /* ═════════ AYARLAR ═════════ */

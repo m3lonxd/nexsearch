@@ -32,26 +32,35 @@
 </div></header>
 
 <div class="wrap"><article class="prose">
-<p class="summary">NexSearch'ün bir sunucusu, veritabanı ya da analitik aracı yok. Kısayolların, son aramaların, geçmişin ve ayarların yalnızca kendi tarayıcında durur.</p>
+<p class="summary">NexSearch'ün veritabanı ya da analitik aracı yok. Kısayolların, son aramaların, geçmişin ve ayarların yalnızca kendi tarayıcında durur. Aktarıcı, kötüye kullanımı önlemek için sayfa açılışlarında IP adresini kaydeder; ayrıntısı aşağıda.</p>
 
 <h2>Bu sitede saklananlar</h2>
 <p>Kısayolların, son 30 araman, son açtığın 50 site ve ayarların tarayıcının <strong>localStorage</strong> deposunda tutulur. Bu veriler bize ya da başka bir yere gönderilmez. Hepsini <a href="/ayarlar">Ayarlar</a> sayfasından ya da tarayıcının site verilerini temizleyerek silebilirsin.</p>
 
 <h2>Aktarıcının görebildikleri</h2>
-<p>Bir site açtığında istek, Ayarlar'da tanımlı aktarıcıya gider. Varsayılan aktarıcı Cloudflare Workers üzerinde çalışan ve <strong>bir üçüncü tarafa ait</strong> bir hizmettir. Aktarıcıyı işleten kişi açtığın adresleri ve IP adresini görebilir. Bu hizmetin kayıt tutup tutmadığını NexSearch denetleyemez. Hassas bir iş yapıyorsan kendi aktarıcını kur ya da Tor Browser kullan.</p>
+<p>Bir site açtığında istek, Ayarlar'da tanımlı aktarıcıya gider. Varsayılan aktarıcı NexSearch'ün kendi aktarıcısıdır ve Cloudflare Workers üzerinde çalışır. Hedef site isteği aktarıcıdan gelmiş görür; senin IP adresin ona ulaşmaz.</p>
+
+<h2>Güvenlik kaydı</h2>
+<p>Aktarıcının kötüye kullanılmasını (saldırı, otomatik tarama, yasa dışı içerik) tespit edip engelleyebilmek için varsayılan aktarıcı, aktarıcı üzerinden <strong>bir sayfa açtığında</strong> şunları kaydeder:</p>
+<ul>
+<li>IP adresin, ülken ve internet sağlayıcının ağ numarası (ASN),</li>
+<li>açtığın sitenin yalnızca alan adı (ör. <code>tr.wikipedia.org</code>) ve yanıtın durum kodu,</li>
+<li>kaydın zamanı.</li>
+</ul>
+<p>Açtığın sayfanın tam adresi, arama sözcüklerin, sayfa içerikleri, görsel ve betik istekleri <strong>kaydedilmez</strong>. Kayıtlar yalnızca güvenlik amacıyla, Cloudflare'in kayıt hizmetinde tutulur ve hizmetin saklama süresi dolunca kendiliğinden silinir. Kimseyle paylaşılmaz, reklam ya da profil çıkarmak için kullanılmaz. Ayarlar'dan kendi aktarıcını girersen NexSearch'ün aktarıcısı kullanılmaz ve bu kayıt tutulmaz.</p>
 
 <h2>Üçüncü taraf kaynaklar</h2>
 <ul>
 <li><strong>Vercel</strong>: siteyi barındırır; her sunucu gibi standart erişim kayıtları tutabilir.</li>
 <li><strong>Google Fonts</strong>: yazı tipleri buradan yüklenir; bu sırada Google tarayıcının IP adresini görür.</li>
-<li><strong>Arama motoru</strong>: arama yaptığında sözcükler aktarıcı üzerinden seçtiğin motora (Bing ya da Brave) ya da kullandığın hızlı arama kısaltmasının sitesine gider.</li>
+<li><strong>Arama motoru</strong>: arama yaptığında sözcükler aktarıcı üzerinden seçtiğin motora (DuckDuckGo, Bing ya da Brave) ya da kullandığın hızlı arama kısaltmasının sitesine gider.</li>
 <li><strong>Arama önerileri</strong>: kutuya yazarken yazdıkların aktarıcı üzerinden Google'ın öneri servisine gönderilir; Google isteği senin değil aktarıcının IP adresinden görür. Bunu <a href="/ayarlar">Ayarlar</a>'dan kapatabilirsin; kapalıyken öneriler yalnızca kendi geçmişinden gelir.</li>
-<li><strong>Aktarıcı göstergesi</strong>: her sayfa açılışında aktarıcı üzerinden Bing'in küçük ikon dosyası bir kez istenir ve yanıt süresi ölçülür. İstek içinde senin hakkında bir bilgi yoktur.</li>
+<li><strong>Aktarıcı göstergesi</strong>: her sayfa açılışında aktarıcının durum adresine bir istek gider ve yanıt süresi ölçülür. Bu istek güvenlik kaydına yazılmaz.</li>
 </ul>
 <p>Site ikonları için dış bir hizmet kullanılmaz; kısayollarda sitenin baş harfi gösterilir. Böylece hangi siteleri kaydettiğin başka bir şirkete iletilmez.</p>
 
 <h2>Çerezler</h2>
-<p>NexSearch çerez kullanmaz. Aktarıcı üzerinden açtığın siteler kendi çerezlerini koyabilir; bunlar o sitelerin politikasına tabidir.</p>
+<p>NexSearch sitesi çerez kullanmaz. Aktarıcı tek bir işlevsel çerez koyar: son açtığın sitenin adresi (<code>nx_o</code>), sayfadaki bağlantıların doğru siteye gitmesi için. Açtığın sitelerin kendi çerezleri aktarıcıda atılır, tarayıcına ulaşmaz; bu yüzden o sitelerde oturum açmak çalışmaz.</p>
 </article></div>
 </main>
 <footer class="foot"><div class="wrap">

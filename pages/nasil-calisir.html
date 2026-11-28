@@ -10,8 +10,8 @@ page: how
 <div class="wrap section">
 <h2>Bir arama yaptığında</h2>
 <ol class="steps">
-<li><h3>Yazarsın</h3><p>Boşluk içermeyen ve <code>wikipedia.org</code> gibi bir alan adına benzeyen girdi site adresi sayılır. Geri kalan her şey seçili motorda (varsayılan Bing) aranır. Web, Görseller, Haberler ve Videolar sekmeleri aramayı ilgili bölüme gönderir.</p></li>
-<li><h3>Tarayıcın adresi aktarıcıya iletir</h3><p>Açılan bağlantı aktarıcının adresidir; gideceğin sayfa ona parametre olarak verilir: <code>…workers.dev/?url=https%3A%2F%2Fwww.bing.com%2Fsearch%3Fq%3D…</code></p></li>
+<li><h3>Yazarsın</h3><p>Boşluk içermeyen ve <code>wikipedia.org</code> gibi bir alan adına benzeyen girdi site adresi sayılır. Geri kalan her şey seçili motorda (varsayılan DuckDuckGo) aranır. Web, Görseller, Haberler ve Videolar sekmeleri aramayı ilgili bölüme gönderir.</p></li>
+<li><h3>Tarayıcın adresi aktarıcıya iletir</h3><p>Açılan bağlantı aktarıcının adresidir; gideceğin sayfa ona parametre olarak verilir: <code>…workers.dev/?url=https%3A%2F%2Fhtml.duckduckgo.com%2Fhtml%2F%3Fq%3D…</code></p></li>
 <li><h3>Aktarıcı sayfayı kendi adına ister</h3><p>Arama motoru ya da site, isteği aktarıcının sunucusundan gelmiş görür. Senin IP adresin, konumun ve internet sağlayıcın ona ulaşmaz.</p></li>
 <li><h3>Sonuçlar aktarıcı üzerinden döner</h3><p>Sonuç sayfası ve içindeki bağlantılar aktarıcı üzerinden gelir. Bir sonuca tıkladığında aktarıcı onu da açar.</p></li>
 </ol>
@@ -58,7 +58,7 @@ page: how
 <div>
 <h3>Gizlemez</h3>
 <ul>
-<li><strong>Aktarıcıdan</strong>: aktarıcıyı işleten kişi hangi sayfaları açtığını görebilir. Varsayılan aktarıcı bir üçüncü tarafa ait; kendininkini Ayarlar'dan girebilirsin.</li>
+<li><strong>Aktarıcıdan</strong>: aktarıcıyı işleten kişi hangi sayfaları açtığını görebilir. Varsayılan aktarıcı NexSearch'ündür ve güvenlik için sayfa açılışlarında IP adresini kaydeder (<a href="/gizlilik">Gizlilik</a>); kendininkini Ayarlar'dan girebilirsin.</li>
 <li><strong>Giriş yaptığın hesaplardan</strong>: bir sitede oturum açarsan site seni hesabından tanır.</li>
 <li><strong>Tarayıcı izlerinden</strong>: çerezler ve tarayıcı parmak izi, IP gizlense de seni tanıtabilir.</li>
 </ul>
@@ -66,6 +66,6 @@ page: how
 </div>
 
 <h2>Bilinen sınırlar</h2>
-<p>Bazı siteler aktarıcıları tanır ve engeller ya da doğrulama sorusu (CAPTCHA) gösterir; Brave arama bunu zaman zaman yapıyor, Bing şu an sorunsuz. Ağır JavaScript kullanan uygulamalar, video oynatıcılar ve oturum açma ekranları aktarıcı üzerinden bozuk çalışabilir. Gerçek anonimlik gerekiyorsa Tor Browser daha güçlü bir seçenektir.</p>
+<p>Bazı siteler aktarıcıları tanır ve engeller ya da doğrulama sorusu (CAPTCHA) gösterir; Bing ve Brave bunu zaman zaman yapıyor; DuckDuckGo'nun JavaScript'siz sürümü sorunsuz. Ağır JavaScript kullanan uygulamalar, video oynatıcılar ve oturum açma ekranları aktarıcı üzerinden bozuk çalışabilir. Gerçek anonimlik gerekiyorsa Tor Browser daha güçlü bir seçenektir.</p>
 <p>Üst çubuktaki gösterge aktarıcının yanıt süresini ölçer; tıklayınca yeniden ölçer.</p>
 </div>
