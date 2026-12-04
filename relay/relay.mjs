@@ -1,8 +1,8 @@
 /**
  * NexSearch arama rölesi.
  *
- * Arama motorları (DuckDuckGo, Bing) Cloudflare Worker çıkış IP'lerine robot doğrulaması
- * gösteriyor. Worker bu motorların sayfalarını doğrudan değil, bu röle üzerinden çeker.
+ * Arama motorları (DuckDuckGo, Bing) ve Google öneri servisi Cloudflare Worker çıkış IP'lerine
+ * robot doğrulaması ya da 403 gösteriyor. Worker bu motorların sayfalarını doğrudan değil, bu röle üzerinden çeker.
  *
  * Güvenlik:
  *   - Yalnızca RELAY_SECRET başlığını bilen istemci (Worker) kullanabilir.
@@ -26,6 +26,7 @@ const ALLOWED_HOSTS = new Set([
   'lite.duckduckgo.com',
   'duckduckgo.com',
   'www.bing.com',
+  'suggestqueries.google.com',
 ]);
 const FORWARD_REQUEST_HEADERS = ['accept', 'accept-language', 'content-type', 'referer'];
 /* Ziyaretçinin kendi User-Agent'ı iletilmez: DuckDuckGo iPhone Safari UA'sına her seferinde

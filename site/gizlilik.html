@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gizlilik · NexSearch</title>
 <meta name="description" content="NexSearch hangi verileri nerede tutar, kimler neyi görebilir.">
-<meta name="theme-color" content="#06080c">
+<meta name="theme-color" content="#062658">
 <meta property="og:title" content="Gizlilik · NexSearch">
 <meta property="og:description" content="NexSearch hangi verileri nerede tutar, kimler neyi görebilir.">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -14,8 +14,9 @@
 <script>try{var s=JSON.parse(localStorage.getItem('nx_settings')||'{}');document.documentElement.dataset.theme=s.theme||'dark';if(s.animation===false)document.documentElement.classList.add('calm')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/olimp.css">
 </head>
 <body data-page="privacy">
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -39,7 +40,7 @@
 
 <h2>Aktarıcının görebildikleri</h2>
 <p>Bir site açtığında istek, Ayarlar'da tanımlı aktarıcıya gider. Varsayılan aktarıcı NexSearch'ün kendi aktarıcısıdır ve Cloudflare Workers üzerinde çalışır. Hedef site isteği aktarıcıdan gelmiş görür; senin IP adresin ona ulaşmaz.</p>
-<p>DuckDuckGo ve Bing, Cloudflare adreslerinden gelen isteklere robot doğrulaması gösterdiği için bu iki motorun sayfaları aktarıcı tarafından NexSearch'ün kendi sunucusundaki bir arama rölesi üzerinden çekilir. Röle yalnızca bu iki motorun adreslerini açar; isteği aktarıcıdan alır, senin IP adresini görmez. Tarayıcının kimliği (User-Agent) da iletilmez, yerine genel bir tarayıcı kimliği gönderilir. Röle istek ya da arama sözcüğü kaydı tutmaz.</p>
+<p>DuckDuckGo ve Bing, Cloudflare adreslerinden gelen isteklere robot doğrulaması gösterdiği için bu iki motorun sayfaları aktarıcı tarafından NexSearch'ün kendi sunucusundaki bir arama rölesi üzerinden çekilir. Google'ın arama önerisi servisi de aynı nedenle bu röleden geçer. Röle yalnızca bu adresleri açar; isteği aktarıcıdan alır, senin IP adresini görmez. Tarayıcının kimliği (User-Agent) da iletilmez, yerine genel bir tarayıcı kimliği gönderilir. Röle istek ya da arama sözcüğü kaydı tutmaz.</p>
 
 <h2>Güvenlik kaydı</h2>
 <p>Aktarıcının kötüye kullanılmasını (saldırı, otomatik tarama, yasa dışı içerik) tespit edip engelleyebilmek için varsayılan aktarıcı, aktarıcı üzerinden <strong>bir sayfa açtığında</strong> şunları kaydeder:</p>

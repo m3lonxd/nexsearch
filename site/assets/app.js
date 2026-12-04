@@ -198,6 +198,16 @@ function applyPrefs() {
 /* ── Yönlendirme ── */
 function proxied(target) {
   const p = (settings.proxyUrl || DEFAULT_PROXY).trim();
+  // Kendi aktarıcımız /p/<şema>/<sunucu>/<yol> biçimini doğrudan kabul eder; /?url= yönlendirmesinin
+  // fazladan gidiş-dönüşü (~0,3 sn) atlanır. Başka aktarıcılar için genel ?url= biçimi kullanılır.
+  if (p === DEFAULT_PROXY) {
+    try {
+      const u = new URL(target);
+      if (u.protocol === 'https:' || u.protocol === 'http:') {
+        return new URL(DEFAULT_PROXY).origin + '/p/' + u.protocol.slice(0, -1) + '/' + u.host + u.pathname + u.search + u.hash;
+      }
+    } catch {}
+  }
   const enc = encodeURIComponent(target);
   if (p.includes('{url}')) return p.replace('{url}', enc);
   return (p.endsWith('=') || p.endsWith('/') ? p : p + '=') + enc;
@@ -456,6 +466,19 @@ function initHome() {
     const t = typed.trim();
     clearTimeout(debounce);
     if (!settings.suggest || !t || t.startsWith('!') || looksLikeAddress(t)) return;
+    // Yanıt beklenirken önbellekteki en uzun ön ekin önerileri süzülüp hemen gösterilir.
+    if (!cache.has(lower(t))) {
+      const lt = lower(t);
+      for (let n = lt.length - 1; n > 0; n--) {
+        const prev = cache.get(lt.slice(0, n));
+        if (!prev) continue;
+        const have = new Set(items.map(i => lower(i.text)));
+        have.add(lt);
+        const quick = prev.filter(s => lower(s).startsWith(lt) && !have.has(lower(s))).map(s => ({ type: 'search', text: s }));
+        if (quick.length) { items = [...items, ...quick].slice(0, items.length + 7); render(typed); }
+        break;
+      }
+    }
     debounce = setTimeout(async () => {
       if (!cache.has(lower(t))) { pending = true; render(typed); }
       const list = await remote(typed);

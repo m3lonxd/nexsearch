@@ -18,7 +18,7 @@ const ORIGIN_COOKIE = 'nx_o';
 
 /* Arama motorları Cloudflare çıkış IP'lerine robot doğrulaması gösteriyor; bu alanlar
    relay/relay.mjs (RELAY_URL, RELAY_SECRET) üzerinden çekilir. Röle tanımlı değilse doğrudan. */
-const RELAY_HOSTS = new Set(['html.duckduckgo.com', 'lite.duckduckgo.com', 'duckduckgo.com', 'www.bing.com']);
+const RELAY_HOSTS = new Set(['html.duckduckgo.com', 'lite.duckduckgo.com', 'duckduckgo.com', 'www.bing.com', 'suggestqueries.google.com']);
 
 const STRIP_RESPONSE_HEADERS = [
   'content-security-policy', 'content-security-policy-report-only', 'x-frame-options',
