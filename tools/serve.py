@@ -1,7 +1,8 @@
-"""Yerel önizleme: Vercel cleanUrls gibi /yol -> yol.html eşler. python3 tools/serve.py [port]"""
+"""Yerel önizleme: Vercel cleanUrls gibi /yol -> yol.html eşler. python3 tools/serve.py [port] [klasör]"""
 import http.server, os, sys
 from pathlib import Path
-SITE = Path(__file__).resolve().parent.parent / "site"
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / (sys.argv[2] if len(sys.argv) > 2 else "site")
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k): super().__init__(*a, directory=str(SITE), **k)
     def send_head(self):

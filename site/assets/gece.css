@@ -14,6 +14,12 @@
   --ice: #a8d8dd;
   --marble-ink: #0c1a20; /* logo karolarındaki harf */
   --deep: #1d4c57;
+  /* Gece teması her zaman koyudur: açık temanın cam değişkenleri de koyuya sabitlenir. */
+  --g-fill: rgba(255, 255, 255, .06);
+  --g-fill-2: rgba(255, 255, 255, .1);
+  --g-spec: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -1px 0 rgba(255, 255, 255, .05);
+  --g-drop: 0 24px 48px -24px rgba(0, 0, 0, .85);
+  --g-glare: rgba(255, 255, 255, .1);
   --shade: rgba(0, 0, 0, .5);
 
   --bg: var(--night-1);
@@ -262,6 +268,7 @@ body:not([data-page="home"]) .aurora .sis {
 .settings input, .settings select { border-radius: 14px; }
 .list li { border-radius: 14px; }
 code, kbd { border-radius: 8px; }
+code, kbd { background: rgba(255, 255, 255, .09); color: var(--frost); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), inset 0 1px 0 rgba(255, 255, 255, .1); }
 .btn.primary { background: linear-gradient(180deg, #cdeef1, var(--ice)); color: #06161a; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 8px 20px -10px rgba(168, 216, 221, .7); }
 .btn.primary:hover { filter: brightness(1.05); }
 .btn.danger { color: #ff8f80; }

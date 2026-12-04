@@ -1,12 +1,36 @@
 """Sayfaları ortak üst/alt bölümle üretir: python3 tools/build.py"""
+import os, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC, OUT = ROOT / "pages", ROOT / "site"
+SRC, SITE = ROOT / "pages", ROOT / "site"
+OUT = ROOT / os.environ["NX_OUT"] if os.environ.get("NX_OUT") else SITE
+if OUT != SITE:  # önizleme: sitenin kopyası, yalnızca HTML yeniden yazılır
+    shutil.rmtree(OUT, ignore_errors=True)
+    shutil.copytree(SITE, OUT, ignore=shutil.ignore_patterns(".vercel"))
 
 # Tema: "gece" (gece mavisi, kanatlı figürler) ya da "olimp" (kobalt gök, mermer baş).
 THEME = "gece"
 THEME_COLOR = {"gece": "#0a141a", "olimp": "#062658"}[THEME]
+
+# Yazı tipi setleri: (Google Fonts parametresi, başlık, gövde, mono). Varsayılan "instrument".
+# Önizleme: NX_FONT=cormorant NX_OUT=onizleme/cormorant python3 tools/build.py
+FONTS = {
+    "instrument": ("family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500",
+                   '"Instrument Serif"', '"Inter Tight"', '"JetBrains Mono"'),
+    "cormorant": ("family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500",
+                  '"Cormorant Garamond"', '"Inter"', '"IBM Plex Mono"'),
+    "cinzel": ("family=Cinzel:wght@500;600&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500",
+               '"Cinzel"', '"Manrope"', '"IBM Plex Mono"'),
+    "playfair": ("family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500",
+                 '"Playfair Display"', '"Source Sans 3"', '"JetBrains Mono"'),
+    "bodoni": ("family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Outfit:wght@400;500;600&family=DM+Mono:wght@400;500",
+               '"Bodoni Moda"', '"Outfit"', '"DM Mono"'),
+}
+FONT = os.environ.get("NX_FONT", "instrument")
+FONT_URL, F_BRAND, F_BODY, F_MONO = FONTS[FONT]
+FONT_VARS = ("" if FONT == "instrument" else
+             f'<style>:root{{--f-brand:{F_BRAND},serif;--f-body:{F_BODY},system-ui,sans-serif;--f-mono:{F_MONO},ui-monospace,monospace}}</style>\n')
 
 NAV = [("/", "Ara", "home"), ("/nasil-calisir", "Nasıl çalışır", "how"),
        ("/gizlilik", "Gizlilik", "privacy"), ("/ayarlar", "Ayarlar", "settings")]
@@ -31,9 +55,10 @@ HEAD = """<!DOCTYPE html>
 <script>try{{var s=JSON.parse(localStorage.getItem('nx_settings')||'{{}}');document.documentElement.dataset.theme=s.theme||'dark';if(s.animation===false)document.documentElement.classList.add('calm')}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{font_url}&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/{theme}.css">
+{font_vars}
 </head>
 <body data-page="{page}">
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><b class="k k-uzak"></b><b class="k k-orta"></b><b class="k k-yakin"></b><b class="sis"></b></div>
@@ -63,6 +88,6 @@ for src in sorted(SRC.glob("*.html")):
     nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if key == m["page"] else ""}>{label}</a>'
         for href, label, key in NAV)
-    html = HEAD.format(theme=THEME, theme_color=THEME_COLOR, title=m["title"], desc=m["desc"], page=m["page"], mark=MARK, nav=nav) + body + FOOT
+    html = HEAD.format(font_url=FONT_URL, font_vars=FONT_VARS, theme=THEME, theme_color=THEME_COLOR, title=m["title"], desc=m["desc"], page=m["page"], mark=MARK, nav=nav) + body + FOOT
     (OUT / src.name).write_text(html, encoding="utf-8")
     print("yazıldı:", src.name)
