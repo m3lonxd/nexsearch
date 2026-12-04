@@ -37,6 +37,7 @@ HEAD = """<!DOCTYPE html>
 </head>
 <body data-page="{page}">
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><b class="k k-uzak"></b><b class="k k-orta"></b><b class="k k-yakin"></b><b class="sis"></b></div>
+<div class="on-plan" aria-hidden="true"><i class="m-yakin"></i><i class="m-orta"></i></div>
 <a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="top"><div class="wrap"><div class="dock">
 <a class="mark" href="/">{mark}<span>NexSearch</span></a>
