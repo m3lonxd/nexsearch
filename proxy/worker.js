@@ -16,6 +16,10 @@
 const PREFIX = '/p/';
 const ORIGIN_COOKIE = 'nx_o';
 
+/* Arama motorları Cloudflare çıkış IP'lerine robot doğrulaması gösteriyor; bu alanlar
+   relay/relay.mjs (RELAY_URL, RELAY_SECRET) üzerinden çekilir. Röle tanımlı değilse doğrudan. */
+const RELAY_HOSTS = new Set(['html.duckduckgo.com', 'lite.duckduckgo.com', 'duckduckgo.com', 'www.bing.com']);
+
 const STRIP_RESPONSE_HEADERS = [
   'content-security-policy', 'content-security-policy-report-only', 'x-frame-options',
   'strict-transport-security', 'set-cookie', 'content-encoding', 'content-length',
@@ -269,7 +273,7 @@ function logVisit(request, target, status) {
 
 /* ── Ana işleyici ── */
 
-async function proxy(request, target) {
+async function proxy(request, target, env) {
   const self = new URL(request.url);
   if (target.host === self.host) return textResponse(400, 'Aktarıcı kendisini açamaz.');
   if (isBlockedHost(target.hostname)) return textResponse(403, 'Bu adres açılamaz.');
@@ -289,10 +293,16 @@ async function proxy(request, target) {
   const method = request.method === 'HEAD' ? 'HEAD' : request.method === 'POST' ? 'POST' : 'GET';
   let res;
   try {
-    res = await fetch(target.href, {
-      method, headers: fwd, redirect: 'manual',
-      body: method === 'POST' ? request.body : undefined,
-    });
+    const body = method === 'POST' ? request.body : undefined;
+    if (env.RELAY_URL && env.RELAY_SECRET && target.protocol === 'https:' && RELAY_HOSTS.has(target.hostname)) {
+      fwd.set('x-relay-key', env.RELAY_SECRET);
+      res = await fetch(env.RELAY_URL + '?u=' + encodeURIComponent(target.href), {
+        method: method === 'HEAD' ? 'GET' : method, headers: fwd, redirect: 'manual', body,
+      });
+      if (res.status === 401 || res.status === 403) return textResponse(502, 'Arama rölesi isteği reddetti.');
+    } else {
+      res = await fetch(target.href, { method, headers: fwd, redirect: 'manual', body });
+    }
   } catch (err) {
     return textResponse(502, 'Hedef siteye ulaşılamadı: ' + target.host);
   }
@@ -327,7 +337,7 @@ async function proxy(request, target) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors() });
@@ -342,7 +352,7 @@ export default {
     if (url.pathname.startsWith(PREFIX)) {
       const target = targetFromProxyPath(url);
       if (!target) return textResponse(400, 'Geçersiz aktarıcı adresi.');
-      return proxy(request, target);
+      return proxy(request, target, env);
     }
 
     if (url.pathname === '/' && url.searchParams.has('url')) {

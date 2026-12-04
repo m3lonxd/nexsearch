@@ -5,9 +5,12 @@
 'use strict';
 
 /* Kendi aktarıcımız: proxy/worker.js (Cloudflare Worker). */
-const DEFAULT_PROXY = 'https://nexsearch-proxy.workers.dev/?url=';
+const DEFAULT_PROXY = 'https://nexsearch-proxy.nexsearch.workers.dev/?url=';
 /* Artık çalışmayan eski varsayılanlar; kayıtlı ayarda bunlar varsa yenisine geçilir. */
-const RETIRED_PROXIES = ['https://proxy.ikunbeautiful.workers.dev/?url='];
+const RETIRED_PROXIES = [
+  'https://proxy.ikunbeautiful.workers.dev/?url=',
+  'https://nexsearch-proxy.workers.dev/?url=',
+];
 
 /* Aktarıcı üzerinden test edildi (28 Kasım 2026): DuckDuckGo'nun JavaScript'siz sürümü
    sorunsuz sonuç veriyor; Bing ve Brave tarayıcıdan gelen isteklerde robot doğrulaması

@@ -15,6 +15,7 @@ page: privacy
 
 <h2>Aktarıcının görebildikleri</h2>
 <p>Bir site açtığında istek, Ayarlar'da tanımlı aktarıcıya gider. Varsayılan aktarıcı NexSearch'ün kendi aktarıcısıdır ve Cloudflare Workers üzerinde çalışır. Hedef site isteği aktarıcıdan gelmiş görür; senin IP adresin ona ulaşmaz.</p>
+<p>DuckDuckGo ve Bing, Cloudflare adreslerinden gelen isteklere robot doğrulaması gösterdiği için bu iki motorun sayfaları aktarıcı tarafından NexSearch'ün kendi sunucusundaki bir arama rölesi üzerinden çekilir. Röle yalnızca bu iki motorun adreslerini açar; isteği aktarıcıdan alır, senin IP adresini görmez. Tarayıcının kimliği (User-Agent) da iletilmez, yerine genel bir tarayıcı kimliği gönderilir. Röle istek ya da arama sözcüğü kaydı tutmaz.</p>
 
 <h2>Güvenlik kaydı</h2>
 <p>Aktarıcının kötüye kullanılmasını (saldırı, otomatik tarama, yasa dışı içerik) tespit edip engelleyebilmek için varsayılan aktarıcı, aktarıcı üzerinden <strong>bir sayfa açtığında</strong> şunları kaydeder:</p>
