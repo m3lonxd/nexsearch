@@ -342,3 +342,7 @@ input, textarea, select, [contenteditable="true"] { caret-color: var(--deep); }
 /* Sabit kısayol: sağ üstte küçük raptiye; düzenleme modunda silinemez. */
 .tile.pinned .tile-pin { position: absolute; top: 9px; right: 10px; width: 14px; height: 14px; color: rgba(230, 239, 240, .45); pointer-events: auto; }
 .tile.pinned .tile-pin svg { width: 14px; height: 14px; }
+
+/* Alt bilgideki GitHub bağlantısı */
+.foot .gh { display: inline-flex; align-items: center; gap: 6px; }
+.foot .gh svg { width: 14px; height: 14px; }
