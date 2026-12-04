@@ -191,6 +191,8 @@ const ICONS = {
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
   bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
   up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
 };
 function icon(name) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -859,6 +861,86 @@ applyPrefs();
 const page = document.body.dataset.page;
 if (page === 'home') initHome();
 if (page === 'settings') initSettings();
+/* ── Cam açılır liste ──
+   Tarayıcının kendi <select> menüsü işletim sistemince çizilir ve biçimlenemez. Gerçek <select>
+   yerinde ve görünmez kalır (değer, kayıt ve change olayı onun üzerinden yürür); üstüne bir düğme,
+   body'ye de cam bir liste eklenir. Klavye: Enter/Boşluk/Aşağı açar, oklar gezer, Enter seçer, Esc kapar. */
+function glassSelect(sel) {
+  if (sel.dataset.glass) return;
+  sel.dataset.glass = '1';
+  sel.classList.add('gsel-native');
+  sel.tabIndex = -1;
+  sel.setAttribute('aria-hidden', 'true');
+  const label = document.querySelector(`label[for="${sel.id}"]`);
+  const btn = el('button', { type: 'button', class: 'gsel', 'aria-haspopup': 'listbox', 'aria-expanded': 'false' });
+  if (sel.id) btn.id = sel.id + '-btn';
+  if (label) { label.htmlFor = btn.id; btn.setAttribute('aria-label', label.textContent.trim()); }
+  const text = el('span', { class: 'gsel-text' });
+  btn.append(text, icon('chev'));
+  sel.after(btn);
+  const menu = el('ul', { class: 'gsel-menu', role: 'listbox', hidden: '' });
+  menu.id = (sel.id || 'gsel') + '-menu';
+  btn.setAttribute('aria-controls', menu.id);
+  document.body.append(menu);
+  let active = -1;
+  const opts = () => [...sel.options];
+  const sync = () => { text.textContent = sel.selectedOptions[0]?.textContent || ''; };
+  const render = () => {
+    menu.replaceChildren(...opts().map((o, i) => {
+      const li = el('li', { role: 'option', id: menu.id + '-' + i, 'aria-selected': String(o.selected), 'data-i': i }, el('span', { text: o.textContent }), icon('check'));
+      if (i === active) li.classList.add('active');
+      return li;
+    }));
+    if (active >= 0) btn.setAttribute('aria-activedescendant', menu.id + '-' + active); else btn.removeAttribute('aria-activedescendant');
+  };
+  const place = () => {
+    const r = btn.getBoundingClientRect();
+    const w = Math.max(r.width, 180);
+    menu.style.minWidth = w + 'px';
+    menu.style.left = Math.min(r.left, innerWidth - w - 8) + 'px';
+    const below = innerHeight - r.bottom;
+    if (below < 220 && r.top > below) { menu.style.top = ''; menu.style.bottom = (innerHeight - r.top + 8) + 'px'; }
+    else { menu.style.bottom = ''; menu.style.top = (r.bottom + 8) + 'px'; }
+  };
+  const open = () => {
+    active = sel.selectedIndex; render(); place();
+    menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.classList.add('open');
+    addEventListener('scroll', close, { passive: true, once: true });
+    addEventListener('resize', close, { once: true });
+  };
+  function close() {
+    if (menu.hidden) return;
+    menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.classList.remove('open'); btn.removeAttribute('aria-activedescendant');
+  }
+  const choose = (i) => {
+    if (i < 0 || i >= sel.options.length) return;
+    const changed = sel.selectedIndex !== i;
+    sel.selectedIndex = i; sync(); close(); btn.focus();
+    if (changed) sel.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  btn.addEventListener('click', () => (menu.hidden ? open() : close()));
+  btn.addEventListener('keydown', (e) => {
+    const n = sel.options.length;
+    if (menu.hidden) {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); open(); }
+      return;
+    }
+    if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % n; render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + n) % n; render(); }
+    else if (e.key === 'Home') { e.preventDefault(); active = 0; render(); }
+    else if (e.key === 'End') { e.preventDefault(); active = n - 1; render(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(active); }
+    else if (e.key === 'Escape' || e.key === 'Tab') { close(); }
+  });
+  menu.addEventListener('pointerdown', (e) => e.preventDefault()); // odak düğmede kalsın
+  menu.addEventListener('click', (e) => { const li = e.target.closest('li[data-i]'); if (li) choose(Number(li.dataset.i)); });
+  menu.addEventListener('pointermove', (e) => { const li = e.target.closest('li[data-i]'); if (li && Number(li.dataset.i) !== active) { active = Number(li.dataset.i); render(); } });
+  document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) close(); });
+  sel.addEventListener('change', sync);
+  sync();
+}
+document.querySelectorAll('select').forEach(glassSelect);
+
 initPills();
 initGlow();
 pingRelay();
