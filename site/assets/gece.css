@@ -12,15 +12,13 @@
   --beam: rgba(78, 124, 134, .55);
   --frost: #e6eff0;
   --ice: #a8d8dd;
-  --marble: #e3ebeb;
-  --marble-2: #cfdbdc;
-  --marble-ink: #0c1a20;
+  --marble-ink: #0c1a20; /* logo karolarındaki harf */
   --deep: #1d4c57;
   --shade: rgba(0, 0, 0, .5);
 
   --bg: var(--night-1);
-  --bg-2: var(--marble);
-  --bg-3: var(--marble-2);
+  --bg-2: #111b21;
+  --bg-3: #18242b;
   --ink: var(--frost);
   --ink-2: rgba(230, 239, 240, .84);
   --ink-3: rgba(230, 239, 240, .62);
@@ -28,7 +26,7 @@
   --line-2: rgba(230, 239, 240, .32);
   --accent: var(--ice);
   --accent-soft: rgba(168, 216, 221, .18);
-  --accent-ink: var(--marble-ink);
+  --accent-ink: #06161a;
   --ok: #8fe0b4;
   --warn: #f0cf7a;
   --danger: #ff9a8a;
@@ -57,7 +55,7 @@ body {
   background-attachment: fixed;
   background-color: var(--night-1);
 }
-::selection { background: var(--ice); color: var(--marble-ink); }
+::selection { background: var(--ice); color: #06161a; }
 :focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
 
 /* ── Sahne: arka plan görseli + üç derinlikte melek, içerikle iç içe ──
@@ -141,37 +139,48 @@ body:not([data-page="home"]) .aurora .sis {
 }
 
 
-/* ── Mermer levha yüzeyi ── */
+/* ── Sıvı cam yüzeyi (iOS 26) ──
+   Koyu dumanlı cam: arkasını bulanıklaştırır, 1px ışık kenarı (üstte ve altta parlar),
+   içte ince parlama, altta yumuşak gölge. Şeffaflık düşük tutulur: metin her zeminde okunur. */
+:root {
+  --glass: rgba(14, 22, 28, .62);
+  --glass-hi: rgba(28, 40, 48, .7);
+  --glass-blur: blur(22px) saturate(160%);
+  --rim: linear-gradient(165deg, rgba(255, 255, 255, .46), rgba(255, 255, 255, .1) 28%, rgba(255, 255, 255, .03) 58%, rgba(168, 216, 221, .34));
+  --glass-spec: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -1px 0 rgba(255, 255, 255, .05);
+  --glass-drop: 0 24px 48px -24px rgba(0, 0, 0, .85), 0 2px 6px -2px rgba(0, 0, 0, .4);
+}
 .dock, .bar, .suggest, .tile-go, .list, .panel, .btn, .status, .modal, .toast, .seg, .table-wrap, .kbd-panel, .settings {
-  background-color: var(--marble);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 40%), url("img/kagit.png");
-  background-size: auto, 256px 256px;
-  -webkit-backdrop-filter: none; backdrop-filter: none;
-  box-shadow: var(--cut);
-  --ink: var(--marble-ink);
-  --ink-2: rgba(12, 26, 32, .8);
-  --ink-3: rgba(12, 26, 32, .58);
-  --line: rgba(12, 26, 32, .13);
-  --line-2: rgba(12, 26, 32, .26);
-  --accent: var(--deep);
-  --accent-soft: rgba(29, 76, 87, .14);
-  --accent-ink: var(--frost);
-  --danger: #a3271b;
-  --g-fill-2: rgba(12, 26, 32, .07);
+  background-color: var(--glass);
+  background-image: none;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-spec), var(--glass-drop);
+  --g-fill-2: rgba(255, 255, 255, .08);
+  --danger: #ff8f80;
   color: var(--ink);
 }
 .dock::before, .bar::before, .suggest::before, .tile-go::before, .list::before, .panel::before, .btn::before,
 .status::before, .modal::before, .toast::before, .seg::before, .table-wrap::before, .kbd-panel::before, .settings::before {
-  background: none; padding: 0; -webkit-mask: none; mask: none;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), inset 0 -1px 0 rgba(12, 26, 32, .18);
+  background: var(--rim); padding: 1px; box-shadow: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-.bar:focus-within::before { background: none; box-shadow: inset 0 0 0 2px var(--deep); }
+.bar:focus-within::before { background: linear-gradient(165deg, rgba(168, 216, 221, .9), rgba(255, 255, 255, .12) 35%, rgba(255, 255, 255, .05) 65%, rgba(168, 216, 221, .6)); box-shadow: none; }
 .bar::after, .tile-go::after, .list::after, .panel::after, .btn::after, .dock::after, .table-wrap::after { display: none; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dock, .bar, .suggest, .tile-go, .list, .panel, .btn, .status, .modal, .toast, .seg, .table-wrap, .kbd-panel, .settings { background-color: rgba(14, 22, 28, .94); }
+}
+
+/* Seçili öğe: daha açık cam hap (menü, sekmeler, Koyu/Açık/Sistem). */
+.pill, .nav .pill, .verticals .pill { display: block; background: rgba(255, 255, 255, .11); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .14), 0 6px 16px -8px rgba(0, 0, 0, .6); }
+.pill.accent { background: rgba(168, 216, 221, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 0 0 1px rgba(168, 216, 221, .4); }
+.seg::after { background: rgba(255, 255, 255, .12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 0 0 1px rgba(255, 255, 255, .14); }
 
 /* ── Üst çubuk: kubbe üstünde ince künye ── */
 .top { padding-top: 0; }
 .dock {
   background: none; box-shadow: none; border-radius: 0; min-height: 64px; padding: 10px 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
   border-bottom: 1px solid rgba(230, 239, 240, .2);
   --ink: var(--frost); --ink-2: rgba(230, 239, 240, .8); --ink-3: rgba(230, 239, 240, .58);
   color: var(--frost);
@@ -179,10 +188,14 @@ body:not([data-page="home"]) .aurora .sis {
 .dock::before { display: none; }
 .mark { font-family: var(--f-brand); font-weight: 400; font-size: 1.6rem; letter-spacing: 0; }
 .mark svg { width: 24px; height: 24px; }
-.nav a { border-radius: 0; font-size: .92rem; padding: 8px 12px; color: rgba(230, 239, 240, .74); }
+.nav {
+  padding: 4px; border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), var(--glass-spec), var(--glass-drop);
+}
+.nav a { border-radius: 999px; font-size: .92rem; padding: 7px 14px; color: rgba(230, 239, 240, .74); }
 .nav a:hover { color: var(--frost); }
-.nav a[aria-current="page"], .nav:not(.has-pill) a[aria-current="page"] { color: var(--frost); background: none; box-shadow: inset 0 -2px 0 var(--ice); }
-.nav .pill { display: none; }
+.nav a[aria-current="page"] { color: var(--frost); }
+.nav:not(.has-pill) a[aria-current="page"] { background: rgba(255, 255, 255, .11); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
 .status {
   background: none; box-shadow: none; border-radius: 0; padding: 4px 0 4px 2px; margin-left: 6px;
   font-family: var(--f-mono); font-size: .72rem; letter-spacing: .02em; text-transform: uppercase;
@@ -209,16 +222,17 @@ body:not([data-page="home"]) .aurora .sis {
 
 .searchbox { max-width: 720px; }
 .bar { border-radius: var(--r-pill); padding: 7px 7px 7px 10px; }
-.bar:focus-within { transform: translateY(-2px); background-color: #eef4f4; box-shadow: 0 26px 50px -20px rgba(0, 0, 0, .9), 0 0 0 4px rgba(168, 216, 221, .22); }
+.bar:focus-within { transform: translateY(-2px); background-color: var(--glass-hi); box-shadow: var(--glass-spec), 0 26px 50px -20px rgba(0, 0, 0, .9), 0 0 0 4px rgba(168, 216, 221, .16); }
 .bar input { font-family: var(--f-body); font-size: 1.12rem; }
-.bar .lead { color: var(--deep); }
+.bar .lead { color: var(--ice); }
 .engine-pick select { font-family: var(--f-mono); font-size: .78rem; border-radius: var(--r-pill); }
-.engine-pick option { background: var(--marble); color: var(--marble-ink); }
+.engine-pick option { background: #111b21; color: var(--frost); }
 .go {
-  border-radius: var(--r-pill); height: 50px; padding: 0 26px; background: var(--deep); color: var(--frost);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -3px 0 rgba(0, 0, 0, .3); font-weight: 600;
+  border-radius: var(--r-pill); height: 50px; padding: 0 26px; color: #06161a; font-weight: 600;
+  background: linear-gradient(180deg, #cdeef1, var(--ice));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -2px 0 rgba(0, 0, 0, .12), 0 8px 20px -10px rgba(168, 216, 221, .8);
 }
-.go:hover { filter: none; background: #173f48; }
+.go:hover { filter: brightness(1.05); }
 .searchbox.open .bar { border-radius: var(--r-pill); }
 .suggest { border-radius: 24px; margin-top: 10px; padding: 8px; }
 .suggest li { border-radius: 14px; }
@@ -226,12 +240,12 @@ body:not([data-page="home"]) .aurora .sis {
 .under { max-width: 720px; }
 .verticals button { border-radius: 0; color: rgba(230, 239, 240, .68); font-weight: 500; }
 .verticals button:hover { color: var(--frost); }
-.verticals button[aria-pressed="true"] { color: var(--frost); box-shadow: inset 0 -2px 0 var(--ice); background: none; }
-.verticals .pill { display: none; }
+.verticals button { border-radius: 999px; }
+.verticals button[aria-pressed="true"] { color: var(--frost); }
 .mode { font-family: var(--f-mono); font-size: .74rem; color: rgba(230, 239, 240, .66); }
 .mode b { color: var(--frost); }
 .bangs { max-width: 720px; font-family: var(--f-mono); font-size: .78rem; color: rgba(230, 239, 240, .7); }
-.bangs button, .bangs a { border-radius: var(--r-pill) !important; background: rgba(6, 14, 18, .78) !important; }
+.bangs button, .bangs a { border-radius: var(--r-pill) !important; background: var(--glass) !important; -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 1px 0 rgba(255, 255, 255, .1) !important; }
 .mode, .verticals button, .hero p, .block-head h2, .block-head .text-btn { text-shadow: 0 1px 10px rgba(0, 0, 0, .9), 0 0 2px rgba(0, 0, 0, .8); }
 
 .block-head h2 {
@@ -240,7 +254,7 @@ body:not([data-page="home"]) .aurora .sis {
 }
 .text-btn { color: var(--ice); font-family: var(--f-mono); font-size: .76rem; }
 .tile-go, .list { border-radius: var(--r-m); }
-.tile-go:hover { transform: translateY(-3px); }
+.tile-go:hover { transform: translateY(-3px); background-color: var(--glass-hi); }
 .tile-add { border-radius: var(--r-m) !important; border-color: rgba(230, 239, 240, .35) !important; color: var(--frost); }
 
 /* ── Düğmeler ve seçiciler ── */
@@ -248,9 +262,11 @@ body:not([data-page="home"]) .aurora .sis {
 .settings input, .settings select { border-radius: 14px; }
 .list li { border-radius: 14px; }
 code, kbd { border-radius: 8px; }
-.btn.primary { background: var(--deep); color: var(--frost); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -3px 0 rgba(0, 0, 0, .3); }
-.btn.primary:hover { filter: none; background: #173f48; }
-.btn.danger { color: #a3271b; }
+.btn.primary { background: linear-gradient(180deg, #cdeef1, var(--ice)); color: #06161a; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 8px 20px -10px rgba(168, 216, 221, .7); }
+.btn.primary:hover { filter: brightness(1.05); }
+.btn.danger { color: #ff8f80; }
+.settings input, .settings select { background: rgba(0, 0, 0, .28); color: var(--frost); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), inset 0 1px 2px rgba(0, 0, 0, .4); }
+.settings select option { background: #111b21; }
 
 /* ── İç sayfalar ── */
 .page-head h1 { font-family: var(--f-brand); font-weight: 400; font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: .95; letter-spacing: -.01em; }
@@ -285,7 +301,7 @@ input, textarea, select, [contenteditable="true"] { caret-color: var(--deep); }
 .tile .ico { border-radius: 12px; background: #fbfdfd; box-shadow: 0 0 0 1px rgba(12, 26, 32, .12), 0 2px 6px -2px rgba(0, 0, 0, .25);
   font-family: var(--f-brand); font-weight: 400; font-size: 1.35rem; color: var(--marble-ink); }
 .tile-add .ico { background: none; box-shadow: inset 0 0 0 1px rgba(230, 239, 240, .35); color: var(--frost); }
-.tile-go:hover { background-color: var(--marble); }
+
 .tile-add .tile-go { background: none; box-shadow: none; outline: 1px dashed rgba(230, 239, 240, .3); outline-offset: -1px; --ink: var(--frost); color: var(--frost); }
 .tile-add .tile-go::before { display: none; }
 .tile-add .tile-go:hover { background: rgba(230, 239, 240, .06); }
