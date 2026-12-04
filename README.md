@@ -6,7 +6,7 @@
   <a href="https://nexsearchh.vercel.app"><img src="https://img.shields.io/badge/live-nexsearchh.vercel.app-a8d8dd?style=flat-square&labelColor=0f1e26" alt="Live"></a>
   <img src="https://img.shields.io/badge/relay-Cloudflare%20Workers-a8d8dd?style=flat-square&labelColor=0f1e26" alt="Relay: Cloudflare Workers">
   <img src="https://img.shields.io/badge/languages-TR%20%7C%20EN-a8d8dd?style=flat-square&labelColor=0f1e26" alt="Languages: Turkish and English">
-  <img src="https://img.shields.io/badge/license-private-a8d8dd?style=flat-square&labelColor=0f1e26" alt="License: private">
+  <img src="https://img.shields.io/badge/license-all%20rights%20reserved-a8d8dd?style=flat-square&labelColor=0f1e26" alt="License: all rights reserved">
 </p>
 
 NexSearch is a search page that sends every search and every site you open through a web relay.
@@ -105,4 +105,4 @@ Static HTML/CSS/JS · Python (build and preview, no dependencies) · Cloudflare 
 
 ## License
 
-Private project, all rights reserved.
+All rights reserved. The source is public for reading; no licence to reuse it is granted.
