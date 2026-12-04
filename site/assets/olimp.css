@@ -1,0 +1,219 @@
+/* NexSearch — "Olimp" teması
+   Kobalt gökyüzü + baskı tanesi, üstünde kesilmiş mermer ve krem kağıt parçaları (kolaj).
+   Kurallar: gök yalnızca mavi; krem kağıt yalnızca etkileşimli yüzeylerde; tek vurgu ay sarısı
+   (gök üstünde) / kobalt (kağıt üstünde). Cam, parlama, bulanıklık yok. style.css'in üstüne yüklenir. */
+
+:root, :root[data-theme="light"] {
+  --sky-0: #062658;
+  --sky-1: #093a83;
+  --sky-2: #0e5aa8;
+  --sky-3: #2a72b2;
+  --moon: #fae9b0;
+  --cream: #f6eedd;
+  --paper: #f2e8d4;
+  --paper-2: #e6d8bb;
+  --paper-ink: #0d1f45;
+  --cobalt: #0b4a9a;
+  --shade: rgba(3, 16, 44, .62);
+
+  --bg: var(--sky-1);
+  --bg-2: var(--paper);
+  --bg-3: var(--paper-2);
+  --ink: var(--cream);
+  --ink-2: rgba(246, 238, 221, .86);
+  --ink-3: rgba(246, 238, 221, .66);
+  --line: rgba(246, 238, 221, .22);
+  --line-2: rgba(246, 238, 221, .4);
+  --accent: var(--moon);
+  --accent-soft: rgba(250, 233, 176, .22);
+  --accent-ink: var(--paper-ink);
+  --ok: #8fe3a8;
+  --warn: #ffd166;
+  --danger: #ff9b85;
+
+  --f-brand: "Instrument Serif", "Times New Roman", serif;
+  --f-body: "Inter Tight", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --r-s: 3px;
+  --r-m: 4px;
+  --r-l: 6px;
+  --cut: 6px 6px 0 var(--shade);
+  --cut-s: 3px 3px 0 var(--shade);
+  color-scheme: light;
+}
+
+/* ── Gök: degrade + büyük lekeler + ince baskı tanesi ── */
+body {
+  background:
+    url("img/tane.png") 0 0 / 256px 256px,
+    url("img/leke.png") 0 0 / 512px 512px,
+    linear-gradient(180deg, var(--sky-0) 0%, var(--sky-1) 22%, var(--sky-2) 62%, var(--sky-3) 100%) fixed;
+  background-attachment: fixed;
+}
+::selection { background: var(--moon); color: var(--paper-ink); }
+:focus-visible { outline: 2px solid var(--moon); outline-offset: 3px; }
+
+/* Arka plan katmanı: ay, sütun ve heykel (her sayfada; heykel ana sayfada büyük) */
+.aurora { z-index: 0; contain: none; overflow: hidden; }
+.aurora i { border-radius: 0; animation: none !important; filter: none; opacity: 1; background: none; will-change: auto; inset: auto; }
+.aurora i:nth-child(1) { /* ay */
+  width: clamp(38px, 4.2vw, 58px); height: clamp(38px, 4.2vw, 58px); border-radius: 50%;
+  top: clamp(84px, 13vh, 120px); left: 44%; right: auto; bottom: auto;
+  background: radial-gradient(circle at 38% 36%, #fff6d4, var(--moon) 46%, #e9c97a 100%);
+  box-shadow: 0 0 0 1px rgba(250, 233, 176, .25);
+}
+.aurora i:nth-child(1)::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: url("img/tane.png") 0 0 / 128px 128px; mix-blend-mode: multiply; opacity: .9;
+}
+.aurora i:nth-child(2) { /* sütun, sol kenardan taşar */
+  width: clamp(150px, 15vw, 230px); aspect-ratio: 394 / 1500; height: auto;
+  left: clamp(-120px, -5vw, -40px); bottom: -6vh; top: auto; right: auto;
+  background: url("img/sutun.webp") center bottom / contain no-repeat;
+  opacity: .96;
+}
+.aurora i:nth-child(3) { /* heykel */
+  width: clamp(220px, 26vw, 380px); aspect-ratio: 483 / 900; height: auto;
+  right: clamp(-90px, -4vw, -30px); bottom: -4vh; left: auto; top: auto;
+  background: url("img/strateg.webp") center bottom / contain no-repeat;
+}
+body[data-page="home"] .aurora i:nth-child(3) {
+  width: clamp(300px, 40vw, 620px); aspect-ratio: 963 / 1100;
+  right: clamp(-40px, 3vw, 80px); top: clamp(80px, 12vh, 130px); bottom: auto; left: auto;
+  background-image: url("img/hermes.webp");
+  animation: suzul 11s ease-in-out infinite alternate !important;
+}
+body[data-page="home"] .aurora i:nth-child(1) { left: auto; right: clamp(300px, 38vw, 600px); top: clamp(96px, 15vh, 150px); }
+@keyframes suzul { from { transform: translate3d(0, -6px, 0) rotate(-.6deg); } to { transform: translate3d(0, 10px, 0) rotate(.5deg); } }
+
+main, .top, .foot { position: relative; z-index: 1; }
+
+/* ── Kağıt yüzeyi: krem, tane, sert ofset gölge; cam yok ── */
+.dock, .bar, .suggest, .tile-go, .list, .panel, .btn, .status, .modal, .toast, .seg, .table-wrap, .kbd-panel, .settings {
+  background-color: var(--paper);
+  background-image: url("img/kagit.png");
+  background-size: 256px 256px;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: var(--cut);
+  --ink: var(--paper-ink);
+  --ink-2: rgba(13, 31, 69, .82);
+  --ink-3: rgba(13, 31, 69, .6);
+  --line: rgba(13, 31, 69, .14);
+  --line-2: rgba(13, 31, 69, .28);
+  --accent: var(--cobalt);
+  --accent-soft: rgba(11, 74, 154, .14);
+  --accent-ink: var(--cream);
+  --g-fill-2: rgba(13, 31, 69, .07);
+  color: var(--ink);
+}
+.dock::before, .bar::before, .suggest::before, .tile-go::before, .list::before, .panel::before, .btn::before,
+.status::before, .modal::before, .toast::before, .seg::before, .table-wrap::before, .kbd-panel::before, .settings::before {
+  background: none; padding: 0; -webkit-mask: none; mask: none;
+  box-shadow: inset 0 0 0 1px rgba(13, 31, 69, .16);
+}
+.bar:focus-within::before { background: none; box-shadow: inset 0 0 0 2px var(--cobalt); }
+.bar::after, .tile-go::after, .list::after, .panel::after, .btn::after, .dock::after, .table-wrap::after { display: none; }
+
+/* ── Üst çubuk: gök üstünde ince çizgili künye, kağıt değil ── */
+.top { padding-top: 0; }
+.dock {
+  background: none; box-shadow: none; border-radius: 0; min-height: 64px; padding: 10px 0;
+  border-bottom: 1px solid rgba(246, 238, 221, .28);
+  --ink: var(--cream); --ink-2: rgba(246, 238, 221, .82); --ink-3: rgba(246, 238, 221, .6);
+  color: var(--cream);
+}
+.dock::before { display: none; }
+.mark { font-family: var(--f-brand); font-weight: 400; font-size: 1.6rem; letter-spacing: 0; }
+.mark svg { width: 24px; height: 24px; }
+.nav a { border-radius: 0; font-size: .92rem; padding: 8px 12px; color: rgba(246, 238, 221, .78); }
+.nav a:hover { color: var(--cream); }
+.nav a[aria-current="page"], .nav:not(.has-pill) a[aria-current="page"] {
+  color: var(--cream); background: none; box-shadow: inset 0 -2px 0 var(--moon);
+}
+.nav .pill { display: none; }
+.status {
+  background: none; box-shadow: none; border-radius: 0; padding: 4px 0 4px 2px; margin-left: 6px;
+  font-family: var(--f-mono); font-size: .72rem; letter-spacing: .02em; text-transform: uppercase;
+  --ink: var(--cream); --ink-2: rgba(246, 238, 221, .8); --ink-3: rgba(246, 238, 221, .55);
+  color: var(--ink-2);
+}
+.status::before { display: none; }
+.status:hover { background: none; color: var(--cream); }
+
+/* ── Ana sayfa ── */
+.home { padding-top: clamp(48px, 12vh, 132px); }
+.hero { max-width: 640px; margin-bottom: 40px; }
+.hero h1 {
+  font-family: var(--f-brand); font-weight: 400; letter-spacing: -.01em; line-height: .92;
+  font-size: clamp(3.3rem, 8.4vw, 7.4rem); color: var(--cream);
+  text-shadow: 0 2px 0 rgba(3, 16, 44, .35);
+}
+.hero h1 em { font-style: italic; color: var(--moon); }
+.hero p {
+  font-family: var(--f-mono); font-size: clamp(.8rem, 1.1vw, .92rem); letter-spacing: .01em;
+  color: rgba(246, 238, 221, .86); max-width: 30rem; margin-top: 22px;
+  padding-left: 14px; border-left: 2px solid var(--moon);
+}
+
+.searchbox { max-width: 760px; }
+.bar { border-radius: var(--r-m); padding: 8px; }
+.bar:focus-within { transform: translate(-2px, -2px); background-color: #f7efdf; box-shadow: 8px 8px 0 var(--shade); }
+.bar input { font-family: var(--f-body); font-size: 1.12rem; }
+.bar .lead { color: var(--cobalt); }
+.engine-pick select { font-family: var(--f-mono); font-size: .78rem; border-radius: var(--r-s); }
+.engine-pick option { background: var(--paper); color: var(--paper-ink); }
+.go {
+  border-radius: var(--r-s); height: 50px; background: var(--cobalt); color: var(--cream);
+  box-shadow: inset 0 -3px 0 rgba(3, 16, 44, .35); font-weight: 600; letter-spacing: .01em;
+}
+.go:hover { filter: none; background: #0a3f86; }
+.searchbox.open .bar { border-bottom-left-radius: var(--r-m); border-bottom-right-radius: var(--r-m); }
+.suggest { border-radius: var(--r-m); margin-top: 10px; }
+.suggest li { border-radius: var(--r-s); }
+
+.under { max-width: 760px; }
+.verticals button { border-radius: 0; color: rgba(246, 238, 221, .72); font-weight: 500; }
+.verticals button:hover { color: var(--cream); }
+.verticals button[aria-pressed="true"] { color: var(--cream); box-shadow: inset 0 -2px 0 var(--moon); background: none; }
+.verticals .pill { display: none; }
+.mode { font-family: var(--f-mono); font-size: .74rem; color: rgba(246, 238, 221, .7); }
+.mode b { color: var(--cream); }
+
+.bangs { max-width: 760px; font-family: var(--f-mono); font-size: .78rem; color: rgba(246, 238, 221, .72); }
+.bangs button, .bangs a { border-radius: var(--r-s) !important; }
+
+.block-head h2 {
+  font-family: var(--f-mono); font-weight: 500; font-size: .74rem; letter-spacing: .12em;
+  text-transform: uppercase; color: rgba(246, 238, 221, .8);
+}
+.text-btn { color: var(--moon); font-family: var(--f-mono); font-size: .76rem; }
+.tile-go, .list { border-radius: var(--r-m); }
+.tile-go:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--shade); }
+.tile-add { border-radius: var(--r-m) !important; border-color: rgba(246, 238, 221, .45) !important; color: var(--cream); }
+
+/* ── Alt bilgi ── */
+.foot { color: rgba(246, 238, 221, .72); font-family: var(--f-mono); font-size: .74rem; border-top: 1px solid rgba(246, 238, 221, .22); }
+
+/* ── İç sayfalar: başlıklar gök üstünde, metin kağıtta okunur ── */
+.page-head h1 { font-family: var(--f-brand); font-weight: 400; font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: .95; letter-spacing: -.01em; }
+
+/* ── Mobil: heykel başlığın arkasına, sağ üste ── */
+@media (max-width: 760px) {
+  body[data-page="home"] .aurora i:nth-child(3) { width: 74vw; right: -16vw; top: 58px; opacity: .92; }
+  body[data-page="home"] .aurora i:nth-child(1) { right: 66vw; top: 150px; }
+  .aurora i:nth-child(2) { display: none; }
+  body:not([data-page="home"]) .aurora i:nth-child(3) { width: 46vw; right: -14vw; opacity: .5; }
+  .home { padding-top: 34vh; }
+  .hero h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
+  .dock { min-height: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .aurora i:nth-child(3) { animation: none !important; }
+}
+.calm body[data-page="home"] .aurora i:nth-child(3), :root.calm .aurora i { animation: none !important; }
+
+/* Metin imleci yalnızca yazı alanlarında görünür; başlığa tıklayınca imleç çizgisi çıkmaz. */
+body { caret-color: transparent; }
+input, textarea, select, [contenteditable="true"] { caret-color: var(--cobalt); }
+.hero, .page-head h1 { -webkit-user-select: none; user-select: none; cursor: default; }
