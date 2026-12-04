@@ -60,6 +60,8 @@ HEAD = """<!DOCTYPE html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="{theme_color}">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:locale" content="{locale}">
