@@ -825,3 +825,31 @@ if (page === 'settings') initSettings();
 initPills();
 initGlow();
 pingRelay();
+
+/* ── Sahne derinliği: fare ve kaydırmaya göre katmanlar farklı hızda kayar (paralaks) ──
+   Yalnızca CSS değişkeni yazar (--px, --py, --sy); katmanların ne kadar kayacağını tema belirler.
+   Hareket azaltma tercihinde ve "Animasyonlar" kapalıyken çalışmaz; dokunmatikte fare izlenmez. */
+(() => {
+  const scene = document.querySelector('.aurora');
+  if (!scene) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = () => reduce.matches || document.documentElement.classList.contains('calm');
+  let px = 0, py = 0, tx = 0, ty = 0, raf = 0, sraf = 0;
+  const step = () => {
+    px += (tx - px) * 0.07;
+    py += (ty - py) * 0.07;
+    scene.style.setProperty('--px', px.toFixed(3));
+    scene.style.setProperty('--py', py.toFixed(3));
+    raf = Math.abs(tx - px) + Math.abs(ty - py) > 0.002 ? requestAnimationFrame(step) : 0;
+  };
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || still()) return;
+    tx = (e.clientX / innerWidth) * 2 - 1;
+    ty = (e.clientY / innerHeight) * 2 - 1;
+    if (!raf) raf = requestAnimationFrame(step);
+  }, { passive: true });
+  addEventListener('scroll', () => {
+    if (still() || sraf) return;
+    sraf = requestAnimationFrame(() => { scene.style.setProperty('--sy', Math.min(scrollY, 2400).toFixed(0)); sraf = 0; });
+  }, { passive: true });
+})();
