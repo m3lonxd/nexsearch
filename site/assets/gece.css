@@ -36,9 +36,11 @@
   --f-brand: "Instrument Serif", "Times New Roman", serif;
   --f-body: "Inter Tight", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --r-s: 3px;
-  --r-m: 4px;
-  --r-l: 6px;
+  /* iOS 26 tarzı yumuşak köşeler: küçük öğe 12, kart 20, panel 28; düğmeler hap. */
+  --r-s: 12px;
+  --r-m: 20px;
+  --r-l: 28px;
+  --r-pill: 999px;
   --cut: 0 18px 40px -18px rgba(0, 0, 0, .8), 0 2px 0 rgba(0, 0, 0, .35);
   --gutter-w: max(0px, calc((100vw - var(--max)) / 2));
   color-scheme: dark;
@@ -206,20 +208,20 @@ body:not([data-page="home"]) .aurora .sis {
 }
 
 .searchbox { max-width: 720px; }
-.bar { border-radius: var(--r-m); padding: 8px; }
+.bar { border-radius: var(--r-pill); padding: 7px 7px 7px 10px; }
 .bar:focus-within { transform: translateY(-2px); background-color: #eef4f4; box-shadow: 0 26px 50px -20px rgba(0, 0, 0, .9), 0 0 0 4px rgba(168, 216, 221, .22); }
 .bar input { font-family: var(--f-body); font-size: 1.12rem; }
 .bar .lead { color: var(--deep); }
-.engine-pick select { font-family: var(--f-mono); font-size: .78rem; border-radius: var(--r-s); }
+.engine-pick select { font-family: var(--f-mono); font-size: .78rem; border-radius: var(--r-pill); }
 .engine-pick option { background: var(--marble); color: var(--marble-ink); }
 .go {
-  border-radius: var(--r-s); height: 50px; background: var(--deep); color: var(--frost);
+  border-radius: var(--r-pill); height: 50px; padding: 0 26px; background: var(--deep); color: var(--frost);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -3px 0 rgba(0, 0, 0, .3); font-weight: 600;
 }
 .go:hover { filter: none; background: #173f48; }
-.searchbox.open .bar { border-bottom-left-radius: var(--r-m); border-bottom-right-radius: var(--r-m); }
-.suggest { border-radius: var(--r-m); margin-top: 10px; }
-.suggest li { border-radius: var(--r-s); }
+.searchbox.open .bar { border-radius: var(--r-pill); }
+.suggest { border-radius: 24px; margin-top: 10px; padding: 8px; }
+.suggest li { border-radius: 14px; }
 
 .under { max-width: 720px; }
 .verticals button { border-radius: 0; color: rgba(230, 239, 240, .68); font-weight: 500; }
@@ -229,7 +231,7 @@ body:not([data-page="home"]) .aurora .sis {
 .mode { font-family: var(--f-mono); font-size: .74rem; color: rgba(230, 239, 240, .66); }
 .mode b { color: var(--frost); }
 .bangs { max-width: 720px; font-family: var(--f-mono); font-size: .78rem; color: rgba(230, 239, 240, .7); }
-.bangs button, .bangs a { border-radius: var(--r-s) !important; background: rgba(6, 14, 18, .78) !important; }
+.bangs button, .bangs a { border-radius: var(--r-pill) !important; background: rgba(6, 14, 18, .78) !important; }
 .mode, .verticals button, .hero p, .block-head h2, .block-head .text-btn { text-shadow: 0 1px 10px rgba(0, 0, 0, .9), 0 0 2px rgba(0, 0, 0, .8); }
 
 .block-head h2 {
@@ -242,7 +244,10 @@ body:not([data-page="home"]) .aurora .sis {
 .tile-add { border-radius: var(--r-m) !important; border-color: rgba(230, 239, 240, .35) !important; color: var(--frost); }
 
 /* ── Düğmeler ve seçiciler ── */
-.btn, .seg, .seg button, .seg .pill { border-radius: var(--r-s) !important; }
+.btn, .seg, .seg button, .seg .pill { border-radius: var(--r-pill) !important; }
+.settings input, .settings select { border-radius: 14px; }
+.list li { border-radius: 14px; }
+code, kbd { border-radius: 8px; }
 .btn.primary { background: var(--deep); color: var(--frost); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -3px 0 rgba(0, 0, 0, .3); }
 .btn.primary:hover { filter: none; background: #173f48; }
 .btn.danger { color: #a3271b; }
@@ -265,6 +270,7 @@ body:not([data-page="home"]) .aurora .sis {
   .home { padding-top: 30vh; }
   .hero h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
   .dock { min-height: 56px; }
+  .go { padding: 0; width: 50px; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) { .aurora i, .aurora::after, .on-plan i { animation: none !important; } .aurora i, .aurora b, .aurora::before, .aurora::after, .on-plan i { translate: none; } }
@@ -276,7 +282,7 @@ input, textarea, select, [contenteditable="true"] { caret-color: var(--deep); }
 .hero, .page-head h1 { -webkit-user-select: none; user-select: none; cursor: default; }
 
 /* Kısayol simgesi: beyaz mermer karo, logo kendi renginde */
-.tile .ico { border-radius: var(--r-s); background: #fbfdfd; box-shadow: 0 0 0 1px rgba(12, 26, 32, .12), 0 2px 6px -2px rgba(0, 0, 0, .25);
+.tile .ico { border-radius: 12px; background: #fbfdfd; box-shadow: 0 0 0 1px rgba(12, 26, 32, .12), 0 2px 6px -2px rgba(0, 0, 0, .25);
   font-family: var(--f-brand); font-weight: 400; font-size: 1.35rem; color: var(--marble-ink); }
 .tile-add .ico { background: none; box-shadow: inset 0 0 0 1px rgba(230, 239, 240, .35); color: var(--frost); }
 .tile-go:hover { background-color: var(--marble); }
