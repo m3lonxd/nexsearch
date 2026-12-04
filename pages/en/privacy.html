@@ -1,0 +1,41 @@
+title: Privacy · NexSearch
+desc: What NexSearch stores, where it is kept, and who can see what.
+page: privacy
+---
+<header class="page-head"><div class="wrap">
+<h1>Privacy</h1>
+<p class="meta">Last updated: 4 December 2026</p>
+</div></header>
+
+<div class="wrap"><article class="prose">
+<p class="summary">NexSearch has no database and no analytics. Your shortcuts, recent searches, history and settings stay in your own browser. To prevent abuse, the relay logs IP addresses when pages are opened; details below.</p>
+
+<h2>What this site stores</h2>
+<p>Your shortcuts, your last 30 searches, the last 50 sites you opened and your settings are kept in your browser's <strong>localStorage</strong>. This data is not sent to us or anywhere else. You can delete all of it on the <a href="/en/settings">Settings</a> page or by clearing the site data in your browser.</p>
+
+<h2>What the relay can see</h2>
+<p>When you open a site, the request goes to the relay set in Settings. The default relay is NexSearch's own and runs on Cloudflare Workers. The target site sees the request coming from the relay; your IP address does not reach it.</p>
+<p>DuckDuckGo and Bing show bot checks to requests coming from Cloudflare addresses, so the relay fetches pages from these two engines through a search relay on NexSearch's own server. Google's search suggestion service goes through the same relay for the same reason. The search relay only opens these addresses; it receives requests from the relay and never sees your IP address. Your browser's identity (User-Agent) is not passed on either; a generic browser identity is sent instead. The search relay keeps no record of requests or search terms.</p>
+
+<h2>Security log</h2>
+<p>To detect and stop abuse of the relay (attacks, automated scraping, illegal content), the default relay records the following <strong>when you open a page</strong> through it:</p>
+<ul>
+<li>your IP address, country and your internet provider's network number (ASN),</li>
+<li>only the domain of the site you opened (e.g. <code>en.wikipedia.org</code>) and the response status code,</li>
+<li>the time of the record.</li>
+</ul>
+<p>The full address of the page, your search terms, page contents, and image or script requests are <strong>not recorded</strong>. Records are kept only for security, in Cloudflare's logging service, and are deleted automatically when that service's retention period ends. They are not shared with anyone and are not used for advertising or profiling. If you set your own relay in Settings, NexSearch's relay is not used and no such record is kept.</p>
+
+<h2>Third-party resources</h2>
+<ul>
+<li><strong>Vercel</strong>: hosts the site; like any server, it may keep standard access logs.</li>
+<li><strong>Google Fonts</strong>: fonts are loaded from here, so Google sees your browser's IP address.</li>
+<li><strong>Search engine</strong>: when you search, your terms go through the relay to the engine you chose (DuckDuckGo, Bing or Brave) or to the site of the quick search shortcut you used.</li>
+<li><strong>Search suggestions</strong>: what you type is sent through the relay to Google's suggestion service; Google sees the relay's IP address, not yours. You can turn this off in <a href="/en/settings">Settings</a>; when off, suggestions come only from your own history.</li>
+<li><strong>Relay indicator</strong>: every page load sends one request to the relay's status address to measure response time. This request is not written to the security log.</li>
+<li><strong>Site icons</strong>: well-known sites (Wikipedia, YouTube, GitHub, Reddit, X) use logo files bundled with NexSearch. For other shortcuts, the icon is fetched from DuckDuckGo's icon service through the relay, so DuckDuckGo sees the relay's address, not yours.</li>
+</ul>
+
+<h2>Cookies</h2>
+<p>The NexSearch site does not use cookies. The relay sets one functional cookie: the address of the last site you opened (<code>nx_o</code>), so that links on the page go to the right site. Cookies from the sites you open are dropped at the relay and never reach your browser; that is why signing in to those sites does not work.</p>
+</article></div>

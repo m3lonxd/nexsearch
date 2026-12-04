@@ -8,9 +8,13 @@
 <meta name="theme-color" content="#0a141a">
 <meta property="og:title" content="Gizlilik · NexSearch">
 <meta property="og:description" content="NexSearch hangi verileri nerede tutar, kimler neyi görebilir.">
+<meta property="og:locale" content="tr_TR">
+<link rel="alternate" hreflang="tr" href="/gizlilik">
+<link rel="alternate" hreflang="en" href="/en/privacy">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{if(!localStorage.getItem('nx_lang')&&!/^tr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))location.replace('/en/privacy'+location.search+location.hash)}catch(e){}</script>
 <script>try{var s=JSON.parse(localStorage.getItem('nx_settings')||'{}');document.documentElement.dataset.theme=s.theme||'dark';if(s.animation===false)document.documentElement.classList.add('calm')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,6 +30,7 @@
 <header class="top"><div class="wrap"><div class="dock">
 <a class="mark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h7c4 0 3-14 6-14s2 14 6 14h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9" r="3.4" fill="var(--accent)"/></svg><span>NexSearch</span></a>
 <button id="relay" class="status" type="button" data-state="wait"><i aria-hidden="true"></i><span>Aktarıcı</span></button>
+<a class="lang" href="/en/privacy" hreflang="en" lang="en" data-lang="en" title="English">EN</a>
 <nav class="nav" aria-label="Ana menü"><a href="/">Ara</a><a href="/nasil-calisir">Nasıl çalışır</a><a href="/gizlilik" aria-current="page">Gizlilik</a><a href="/ayarlar">Ayarlar</a></nav>
 </div></div></header>
 <main id="icerik">
@@ -60,8 +65,8 @@
 <li><strong>Arama motoru</strong>: arama yaptığında sözcükler aktarıcı üzerinden seçtiğin motora (DuckDuckGo, Bing ya da Brave) ya da kullandığın hızlı arama kısaltmasının sitesine gider.</li>
 <li><strong>Arama önerileri</strong>: kutuya yazarken yazdıkların aktarıcı üzerinden Google'ın öneri servisine gönderilir; Google isteği senin değil aktarıcının IP adresinden görür. Bunu <a href="/ayarlar">Ayarlar</a>'dan kapatabilirsin; kapalıyken öneriler yalnızca kendi geçmişinden gelir.</li>
 <li><strong>Aktarıcı göstergesi</strong>: her sayfa açılışında aktarıcının durum adresine bir istek gider ve yanıt süresi ölçülür. Bu istek güvenlik kaydına yazılmaz.</li>
+<li><strong>Site simgeleri</strong>: bilinen siteler (Wikipedia, YouTube, GitHub, Reddit, X) için NexSearch'le gelen logo dosyaları kullanılır. Diğer kısayolların simgesi DuckDuckGo'nun simge servisinden aktarıcı üzerinden çekilir; DuckDuckGo senin değil aktarıcının adresini görür.</li>
 </ul>
-<p>Site ikonları için dış bir hizmet kullanılmaz; kısayollarda sitenin baş harfi gösterilir. Böylece hangi siteleri kaydettiğin başka bir şirkete iletilmez.</p>
 
 <h2>Çerezler</h2>
 <p>NexSearch sitesi çerez kullanmaz. Aktarıcı tek bir işlevsel çerez koyar: son açtığın sitenin adresi (<code>nx_o</code>), sayfadaki bağlantıların doğru siteye gitmesi için. Açtığın sitelerin kendi çerezleri aktarıcıda atılır, tarayıcına ulaşmaz; bu yüzden o sitelerde oturum açmak çalışmaz.</p>

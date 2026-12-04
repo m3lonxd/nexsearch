@@ -1,0 +1,46 @@
+title: Settings · NexSearch
+desc: Relay address, search engine, appearance and the data in this browser.
+page: settings
+---
+<header class="page-head"><div class="wrap">
+<h1>Settings</h1>
+<p>Changes are saved to this browser immediately.</p>
+</div></header>
+
+<div class="wrap"><div class="settings">
+<section class="set">
+<div><h2>Relay</h2><p>The proxy that sites are opened through. The target address is appended to the end; if it needs to go somewhere else, write <code>{url}</code>.</p></div>
+<form id="proxy-form" novalidate>
+<div class="field"><label class="sr" for="proxy-url">Relay address</label><input id="proxy-url" type="url" spellcheck="false" autocapitalize="off"></div>
+<p id="proxy-err" class="form-err" role="alert" style="margin:6px 0 0"></p>
+<div class="btns" style="margin-top:10px"><button class="btn primary" type="submit">Save</button><button id="proxy-reset" class="btn" type="button">Reset to default</button></div>
+</form>
+</section>
+
+<section class="set">
+<div><h2>Search engine</h2><p>Anything that is not an address is searched with this engine, still through the relay. DuckDuckGo works reliably with the relay; Bing and Brave may sometimes ask for a bot check.</p></div>
+<div class="field"><label class="sr" for="engine">Search engine</label>
+<select id="engine"></select></div>
+</section>
+
+<section class="set">
+<div><h2>Appearance and behaviour</h2><p>The System option follows your device's light or dark setting.</p></div>
+<div>
+<div class="seg" role="radiogroup" aria-label="Theme">
+<label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+<label><input type="radio" name="theme" value="light"><span>Light</span></label>
+<label><input type="radio" name="theme" value="system"><span>System</span></label>
+</div>
+<div style="margin-top:22px">
+<label class="check"><input id="suggest" type="checkbox"><span>Search suggestions<small>What you type goes through the relay to Google's suggestion service. When off, suggestions come only from your own history.</small></span></label>
+<label class="check"><input id="newtab" type="checkbox"><span>Open sites in a new tab<small>When off, sites open in place of NexSearch.</small></span></label>
+<label class="check"><input id="motion" type="checkbox"><span>Animations<small>Tile and notification transitions.</small></span></label>
+</div>
+</div>
+</section>
+
+<section class="set">
+<div><h2>Data in this browser</h2><p id="data-counts"></p></div>
+<div class="btns"><button id="wipe-searches" class="btn" type="button">Clear searches</button><button id="wipe-hist" class="btn" type="button">Clear site history</button><button id="reset-favs" class="btn" type="button">Reset shortcuts</button><button id="wipe-all" class="btn danger" type="button">Delete everything</button></div>
+</section>
+</div></div>

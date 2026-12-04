@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · NexSearch</title>
+<meta name="description" content="Relay address, search engine, appearance and the data in this browser.">
+<meta name="theme-color" content="#0a141a">
+<meta property="og:title" content="Settings · NexSearch">
+<meta property="og:description" content="Relay address, search engine, appearance and the data in this browser.">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="en" href="/en/settings">
+<link rel="alternate" hreflang="tr" href="/ayarlar">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var s=JSON.parse(localStorage.getItem('nx_settings')||'{}');document.documentElement.dataset.theme=s.theme||'dark';if(s.animation===false)document.documentElement.classList.add('calm')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/gece.css">
+
+</head>
+<body data-page="settings">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><b class="k k-uzak"></b><b class="k k-orta"></b><b class="k k-yakin"></b><b class="sis"></b></div>
+<div class="on-plan" aria-hidden="true"><i class="m-yakin"></i><i class="m-orta"></i></div>
+<a class="skip" href="#icerik">Skip to content</a>
+<header class="top"><div class="wrap"><div class="dock">
+<a class="mark" href="/en"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h7c4 0 3-14 6-14s2 14 6 14h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9" r="3.4" fill="var(--accent)"/></svg><span>NexSearch</span></a>
+<button id="relay" class="status" type="button" data-state="wait"><i aria-hidden="true"></i><span>Relay</span></button>
+<a class="lang" href="/ayarlar" hreflang="tr" lang="tr" data-lang="tr" title="Türkçe">TR</a>
+<nav class="nav" aria-label="Main menu"><a href="/en">Search</a><a href="/en/how-it-works">How it works</a><a href="/en/privacy">Privacy</a><a href="/en/settings" aria-current="page">Settings</a></nav>
+</div></div></header>
+<main id="icerik">
+<header class="page-head"><div class="wrap">
+<h1>Settings</h1>
+<p>Changes are saved to this browser immediately.</p>
+</div></header>
+
+<div class="wrap"><div class="settings">
+<section class="set">
+<div><h2>Relay</h2><p>The proxy that sites are opened through. The target address is appended to the end; if it needs to go somewhere else, write <code>{url}</code>.</p></div>
+<form id="proxy-form" novalidate>
+<div class="field"><label class="sr" for="proxy-url">Relay address</label><input id="proxy-url" type="url" spellcheck="false" autocapitalize="off"></div>
+<p id="proxy-err" class="form-err" role="alert" style="margin:6px 0 0"></p>
+<div class="btns" style="margin-top:10px"><button class="btn primary" type="submit">Save</button><button id="proxy-reset" class="btn" type="button">Reset to default</button></div>
+</form>
+</section>
+
+<section class="set">
+<div><h2>Search engine</h2><p>Anything that is not an address is searched with this engine, still through the relay. DuckDuckGo works reliably with the relay; Bing and Brave may sometimes ask for a bot check.</p></div>
+<div class="field"><label class="sr" for="engine">Search engine</label>
+<select id="engine"></select></div>
+</section>
+
+<section class="set">
+<div><h2>Appearance and behaviour</h2><p>The System option follows your device's light or dark setting.</p></div>
+<div>
+<div class="seg" role="radiogroup" aria-label="Theme">
+<label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+<label><input type="radio" name="theme" value="light"><span>Light</span></label>
+<label><input type="radio" name="theme" value="system"><span>System</span></label>
+</div>
+<div style="margin-top:22px">
+<label class="check"><input id="suggest" type="checkbox"><span>Search suggestions<small>What you type goes through the relay to Google's suggestion service. When off, suggestions come only from your own history.</small></span></label>
+<label class="check"><input id="newtab" type="checkbox"><span>Open sites in a new tab<small>When off, sites open in place of NexSearch.</small></span></label>
+<label class="check"><input id="motion" type="checkbox"><span>Animations<small>Tile and notification transitions.</small></span></label>
+</div>
+</div>
+</section>
+
+<section class="set">
+<div><h2>Data in this browser</h2><p id="data-counts"></p></div>
+<div class="btns"><button id="wipe-searches" class="btn" type="button">Clear searches</button><button id="wipe-hist" class="btn" type="button">Clear site history</button><button id="reset-favs" class="btn" type="button">Reset shortcuts</button><button id="wipe-all" class="btn danger" type="button">Delete everything</button></div>
+</section>
+</div></div>
+</main>
+<footer class="foot"><div class="wrap">
+<span>NexSearch. Your shortcuts, searches and history are stored only in this browser.</span>
+<nav aria-label="Footer menu"><a href="/en/how-it-works">How it works</a><a href="/en/privacy">Privacy</a><a href="/en/settings">Settings</a></nav>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

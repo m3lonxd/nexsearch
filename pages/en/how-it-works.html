@@ -1,0 +1,71 @@
+title: How it works · NexSearch
+desc: How NexSearch routes your searches and the sites you open through a relay; quick search shortcuts and keyboard shortcuts.
+page: how
+---
+<header class="page-head"><div class="wrap">
+<h1>How it works</h1>
+<p>NexSearch is a search interface; a web relay (proxy) does the work of fetching pages. The site sees the request coming from the relay, not from your IP address.</p>
+</div></header>
+
+<div class="wrap section">
+<h2>When you search</h2>
+<ol class="steps">
+<li><h3>You type</h3><p>Input without spaces that looks like a domain, such as <code>wikipedia.org</code>, is treated as a site address. Everything else is searched with the selected engine (DuckDuckGo by default). The Web, Images, News and Videos tabs send the search to the matching section.</p></li>
+<li><h3>Your browser hands the address to the relay</h3><p>The link you open is the relay's address; the page you want is added to its path: <code>…workers.dev/p/https/html.duckduckgo.com/html/?q=…</code></p></li>
+<li><h3>The relay requests the page on its own behalf</h3><p>The search engine or site sees the request coming from the relay's server. Your IP address, location and internet provider never reach it.</p></li>
+<li><h3>Results come back through the relay</h3><p>The results page and every link on it come through the relay. When you click a result, the relay opens that too.</p></li>
+</ol>
+
+<h2 id="bangler">Quick search shortcuts</h2>
+<p>Put a shortcut at the start or end of your search to search that site directly: <code>!yt lofi music</code>. Type a shortcut on its own to open the site's home page.</p>
+<div class="table-wrap"><table class="bang-table">
+<thead><tr><th>Shortcut</th><th>Site</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>!yt</td><td>YouTube</td><td>!yt lofi music</td></tr>
+<tr><td>!w</td><td>Wikipedia (English)</td><td>!w Hagia Sophia</td></tr>
+<tr><td>!we</td><td>Wikipedia (English)</td><td>!we Byzantine Empire</td></tr>
+<tr><td>!gh</td><td>GitHub repositories</td><td>!gh fastapi</td></tr>
+<tr><td>!r</td><td>Reddit</td><td>!r keyboard recommendations</td></tr>
+<tr><td>!x</td><td>X</td><td>!x earthquake</td></tr>
+<tr><td>!so</td><td>Stack Overflow</td><td>!so python async</td></tr>
+<tr><td>!mdn</td><td>MDN Web Docs</td><td>!mdn flexbox</td></tr>
+<tr><td>!npm</td><td>npm packages</td><td>!npm date picker</td></tr>
+<tr><td>!m</td><td>Maps (OpenStreetMap)</td><td>!m Istanbul</td></tr>
+<tr><td>!t</td><td>Google Translate (to English)</td><td>!t günaydın</td></tr>
+<tr><td>!a</td><td>Amazon</td><td>!a headphones</td></tr>
+<tr><td>!bing, !brave</td><td>Search this engine instead of the selected one</td><td>!brave weather</td></tr>
+</tbody>
+</table></div>
+
+<h2>Keyboard</h2>
+<dl class="keys-list">
+<dt><kbd>/</kbd> or <kbd>Ctrl</kbd> + <kbd>K</kbd></dt><dd>Jump to the search box. On another page, it takes you back to the home page.</dd>
+<dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Move through suggestions; <kbd>Enter</kbd> opens the selected one.</dd>
+<dt><kbd>Tab</kbd></dt><dd>Put the selected suggestion in the box without searching, so you can keep typing.</dd>
+<dt><kbd>Esc</kbd></dt><dd>Close suggestions.</dd>
+</dl>
+
+<h2>What it hides, and what it doesn't</h2>
+<div class="split">
+<div>
+<h3>Hides</h3>
+<ul>
+<li><strong>Your IP address</strong> from the search engine and the sites you visit.</li>
+<li><strong>Your location</strong>, at least the part inferred from your IP.</li>
+<li><strong>Network blocks</strong>: if a school or work network blocks a site by its domain, the relay's address is often still reachable.</li>
+</ul>
+</div>
+<div>
+<h3>Doesn't hide</h3>
+<ul>
+<li><strong>From the relay</strong>: whoever runs the relay can see which pages you open. The default relay belongs to NexSearch and logs IP addresses when pages are opened, for security (<a href="/en/privacy">Privacy</a>); you can set your own in Settings.</li>
+<li><strong>From accounts you sign in to</strong>: if you log in to a site, it knows you by your account.</li>
+<li><strong>From browser traces</strong>: cookies and browser fingerprinting can identify you even when your IP is hidden.</li>
+</ul>
+</div>
+</div>
+
+<h2>Known limits</h2>
+<p>Some sites recognise relays and block them or show a verification challenge (CAPTCHA); Bing and Brave do this from time to time, while DuckDuckGo's no-JavaScript version works reliably. Heavy JavaScript apps, video players and sign-in pages may break through the relay. Google Search is not available: it blocks relays and no longer shows results without JavaScript. If you need real anonymity, Tor Browser is a stronger choice.</p>
+<p>The indicator in the top bar measures the relay's response time; click it to measure again.</p>
+</div>

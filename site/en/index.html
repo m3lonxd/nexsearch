@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexSearch · Search through a relay</title>
+<meta name="description" content="Search the web, images, news and videos through a relay; sites see the relay's IP address, not yours.">
+<meta name="theme-color" content="#0a141a">
+<meta property="og:title" content="NexSearch · Search through a relay">
+<meta property="og:description" content="Search the web, images, news and videos through a relay; sites see the relay's IP address, not yours.">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="en" href="/en">
+<link rel="alternate" hreflang="tr" href="/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var s=JSON.parse(localStorage.getItem('nx_settings')||'{}');document.documentElement.dataset.theme=s.theme||'dark';if(s.animation===false)document.documentElement.classList.add('calm')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/gece.css">
+
+</head>
+<body data-page="home">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><b class="k k-uzak"></b><b class="k k-orta"></b><b class="k k-yakin"></b><b class="sis"></b></div>
+<div class="on-plan" aria-hidden="true"><i class="m-yakin"></i><i class="m-orta"></i></div>
+<a class="skip" href="#icerik">Skip to content</a>
+<header class="top"><div class="wrap"><div class="dock">
+<a class="mark" href="/en"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h7c4 0 3-14 6-14s2 14 6 14h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9" r="3.4" fill="var(--accent)"/></svg><span>NexSearch</span></a>
+<button id="relay" class="status" type="button" data-state="wait"><i aria-hidden="true"></i><span>Relay</span></button>
+<a class="lang" href="/" hreflang="tr" lang="tr" data-lang="tr" title="Türkçe">TR</a>
+<nav class="nav" aria-label="Main menu"><a href="/en" aria-current="page">Search</a><a href="/en/how-it-works">How it works</a><a href="/en/privacy">Privacy</a><a href="/en/settings">Settings</a></nav>
+</div></div></header>
+<main id="icerik">
+<div class="wrap home">
+<div class="hero">
+<h1>Search <em>through</em> the relay.</h1>
+<p>The site you visit sees the relay's address, not your IP.</p>
+</div>
+
+<form id="search" class="searchbox" role="search" autocomplete="off">
+<div class="bar">
+<svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<label class="sr" for="q">Search or type an address</label>
+<input id="q" name="q" type="search" enterkeyhint="search" spellcheck="false" autocapitalize="off" autocomplete="off"
+  placeholder="Search or type an address" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
+<button id="clear-q" class="icon-btn" type="button" aria-label="Clear" hidden><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="engine-pick">
+<label class="sr" for="engine-q">Search engine</label>
+<select id="engine-q"></select>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</div>
+<button class="go" type="submit"><span class="go-label">Search</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+<ul id="suggest" class="suggest" role="listbox" aria-label="Suggestions" hidden></ul>
+</form>
+
+<div class="under">
+<div class="verticals" role="group" aria-label="Search type">
+<button type="button" data-v="web" aria-pressed="true">Web</button>
+<button type="button" data-v="images" aria-pressed="false">Images</button>
+<button type="button" data-v="news" aria-pressed="false">News</button>
+<button type="button" data-v="videos" aria-pressed="false">Videos</button>
+</div>
+<span id="mode" class="mode" aria-live="polite"></span>
+</div>
+
+<div id="bangs" class="bangs" aria-label="Quick searches"></div>
+
+<div class="dash">
+<section class="block" aria-labelledby="fav-h">
+<div class="block-head"><h2 id="fav-h">Shortcuts</h2><button id="edit-favs" class="text-btn" type="button" aria-pressed="false">Edit</button></div>
+<ul id="favs" class="tiles" aria-busy="true"><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li><li class="tile skel" aria-hidden="true"><span></span></li></ul>
+</section>
+
+<div class="side">
+<section class="block" aria-labelledby="sq-h">
+<div class="block-head"><h2 id="sq-h">Recent searches</h2><button id="clear-searches" class="text-btn" type="button" hidden>Clear</button></div>
+<ul id="searches" class="list"><li class="skel-row" aria-hidden="true"><span></span></li><li class="skel-row" aria-hidden="true"><span></span></li><li class="skel-row" aria-hidden="true"><span></span></li></ul>
+</section>
+<section class="block" aria-labelledby="hist-h">
+<div class="block-head"><h2 id="hist-h">Recently opened</h2><button id="clear-hist" class="text-btn" type="button" hidden>Clear</button></div>
+<ul id="hist" class="list"><li class="skel-row" aria-hidden="true"><span></span></li><li class="skel-row" aria-hidden="true"><span></span></li><li class="skel-row" aria-hidden="true"><span></span></li></ul>
+</section>
+</div>
+</div>
+</div>
+
+<dialog id="fav-dialog" class="modal" aria-labelledby="fav-dlg-h">
+<form id="fav-form" novalidate>
+<h2 id="fav-dlg-h">Add shortcut</h2>
+<label for="fav-name">Name</label>
+<input id="fav-name" type="text" maxlength="40" placeholder="Site name">
+<label for="fav-url">Address</label>
+<input id="fav-url" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="example.com">
+<p id="fav-err" class="form-err" role="alert"></p>
+<div class="btns"><button id="fav-cancel" class="btn" type="button">Cancel</button><button class="btn primary" type="submit">Add</button></div>
+</form>
+</dialog>
+</main>
+<footer class="foot"><div class="wrap">
+<span>NexSearch. Your shortcuts, searches and history are stored only in this browser.</span>
+<nav aria-label="Footer menu"><a href="/en/how-it-works">How it works</a><a href="/en/privacy">Privacy</a><a href="/en/settings">Settings</a></nav>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

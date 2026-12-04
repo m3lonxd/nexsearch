@@ -10,6 +10,8 @@ class H(http.server.SimpleHTTPRequestHandler):
         if p != "/" and "." not in p.rsplit("/", 1)[-1]:
             if (SITE / (p.lstrip("/") + ".html")).exists():
                 self.path = p + ".html"
+            elif (SITE / p.lstrip("/") / "index.html").exists():
+                self.path = p.rstrip("/") + "/index.html"
             else:
                 self.send_response(404); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers()
                 self.wfile.write((SITE / "404.html").read_bytes()); return None

@@ -4,6 +4,11 @@
 
 'use strict';
 
+/* Dil: sayfanın lang özniteliğinden. tx('türkçe', 'english') seçili dildeki metni döndürür. */
+const LANG = document.documentElement.lang === 'en' ? 'en' : 'tr';
+const tx = (tr, en) => (LANG === 'en' ? en : tr);
+const HOME = LANG === 'en' ? '/en' : '/';
+
 /* Kendi aktarıcımız: proxy/worker.js (Cloudflare Worker). */
 const DEFAULT_PROXY = 'https://nexsearch-proxy.nexsearch.workers.dev/?url=';
 /* Artık çalışmayan eski varsayılanlar; kayıtlı ayarda bunlar varsa yenisine geçilir. */
@@ -39,12 +44,14 @@ const ENGINES = {
     videos: 'https://search.brave.com/videos?q=',
   },
 };
-const VERTICAL_NAMES = { web: 'Web', images: 'Görsel', news: 'Haber', videos: 'Video' };
+const VERTICAL_NAMES = LANG === 'en'
+  ? { web: 'Web', images: 'Image', news: 'News', videos: 'Video' }
+  : { web: 'Web', images: 'Görsel', news: 'Haber', videos: 'Video' };
 
 /* !kısaltma ile doğrudan bir sitede arama */
 const BANGS = {
   yt:  { name: 'YouTube',        url: 'https://www.youtube.com/results?search_query=' },
-  w:   { name: 'Vikipedi',       url: 'https://tr.wikipedia.org/w/index.php?search=' },
+  w:   { name: tx('Vikipedi', 'Wikipedia'), url: `https://${LANG}.wikipedia.org/w/index.php?search=` },
   we:  { name: 'Wikipedia (EN)', url: 'https://en.wikipedia.org/w/index.php?search=' },
   gh:  { name: 'GitHub',         url: 'https://github.com/search?type=repositories&q=' },
   r:   { name: 'Reddit',         url: 'https://www.reddit.com/search/?q=' },
@@ -52,15 +59,15 @@ const BANGS = {
   so:  { name: 'Stack Overflow', url: 'https://stackoverflow.com/search?q=' },
   mdn: { name: 'MDN',            url: 'https://developer.mozilla.org/en-US/search?q=' },
   npm: { name: 'npm',            url: 'https://www.npmjs.com/search?q=' },
-  m:   { name: 'Harita',         url: 'https://www.openstreetmap.org/search?query=' },
-  t:   { name: 'Çeviri',         url: 'https://translate.google.com/?sl=auto&tl=tr&text=' },
-  a:   { name: 'Amazon',         url: 'https://www.amazon.com.tr/s?k=' },
+  m:   { name: tx('Harita', 'Maps'), url: 'https://www.openstreetmap.org/search?query=' },
+  t:   { name: tx('Çeviri', 'Translate'), url: `https://translate.google.com/?sl=auto&tl=${LANG}&text=` },
+  a:   { name: 'Amazon',         url: tx('https://www.amazon.com.tr/s?k=', 'https://www.amazon.com/s?k=') },
   bing:  { name: 'Bing',  url: ENGINES.bing.web },
   brave: { name: 'Brave', url: ENGINES.brave.web },
 };
 const FEATURED_BANGS = ['yt', 'w', 'gh', 'r', 'x', 't', 'm'];
 
-const SUGGEST_URL = 'https://suggestqueries.google.com/complete/search?client=firefox&hl=tr&q=';
+const SUGGEST_URL = `https://suggestqueries.google.com/complete/search?client=firefox&hl=${LANG}&q=`;
 const PING_TARGET = 'https://www.bing.com/favicon.ico';
 
 const DEFAULT_FAVS = [
@@ -92,7 +99,7 @@ const store = {
   },
   set(k, v) {
     try { localStorage.setItem(k, JSON.stringify(v)); return true; }
-    catch { toast('Tarayıcı depolamaya izin vermiyor; değişiklik kaydedilmedi', true); return false; }
+    catch { toast(tx('Tarayıcı depolamaya izin vermiyor; değişiklik kaydedilmedi', 'Your browser blocks storage; the change was not saved'), true); return false; }
   },
   remove(k) { try { localStorage.removeItem(k); } catch {} },
 };
@@ -210,10 +217,10 @@ function icon(name) {
 function relativeTime(ts) {
   const d = Date.now() - ts;
   const m = Math.floor(d / 60000), h = Math.floor(d / 3600000), day = Math.floor(d / 86400000);
-  if (m < 1) return 'şimdi';
-  if (m < 60) return m + ' dk';
-  if (h < 24) return h + ' sa';
-  return day + ' g';
+  if (m < 1) return tx('şimdi', 'now');
+  if (m < 60) return m + tx(' dk', ' min');
+  if (h < 24) return h + tx(' sa', ' h');
+  return day + tx(' g', ' d');
 }
 
 let toastTimer;
@@ -285,11 +292,11 @@ function rememberSite(url) {
 }
 
 function go(target) {
-  if (!isWebUrl(target.url)) { toast('Bu adres açılamıyor', true); return; }
+  if (!isWebUrl(target.url)) { toast(tx('Bu adres açılamıyor', 'This address cannot be opened'), true); return; }
   if (target.kind === 'site') rememberSite(target.url);
   else if (target.query) rememberSearch(target.query);
   const final = proxied(target.url);
-  toast((target.kind === 'search' ? 'Aranıyor: ' : 'Açılıyor: ') + target.label);
+  toast((target.kind === 'search' ? tx('Aranıyor: ', 'Searching: ') : tx('Açılıyor: ', 'Opening: ')) + target.label);
   if (settings.newTab) {
     const w = window.open(final, '_blank');
     if (w) w.opener = null;
@@ -323,7 +330,7 @@ async function pingRelay() {
   if (!b) return;
   const txt = b.querySelector('span');
   b.dataset.state = 'wait';
-  txt.textContent = 'Aktarıcı ölçülüyor';
+  txt.textContent = tx('Aktarıcı ölçülüyor', 'Measuring relay');
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 8000);
   const t0 = performance.now();
@@ -332,15 +339,15 @@ async function pingRelay() {
   const ms = Math.round(performance.now() - t0);
   if (result === 'ok' || result === 'unverified') {
     b.dataset.state = result === 'ok' && ms < 1500 ? 'ok' : 'slow';
-    txt.textContent = 'Aktarıcı ' + ms + ' ms';
+    txt.textContent = tx('Aktarıcı ', 'Relay ') + ms + ' ms';
     b.title = (result === 'unverified'
-      ? 'Aktarıcıya ulaşıldı ama çalıştığı doğrulanamadı (CORS desteklemiyor)'
-      : ms < 1500 ? 'Aktarıcı çalışıyor' : 'Aktarıcı yavaş yanıt veriyor') + '. Tekrar ölçmek için tıkla.';
+      ? tx('Aktarıcıya ulaşıldı ama çalıştığı doğrulanamadı (CORS desteklemiyor)', 'Relay reached but could not be verified (no CORS support)')
+      : ms < 1500 ? tx('Aktarıcı çalışıyor', 'Relay is working') : tx('Aktarıcı yavaş yanıt veriyor', 'Relay is responding slowly')) + tx('. Tekrar ölçmek için tıkla.', '. Click to measure again.');
   } else {
     b.dataset.state = 'down';
-    txt.textContent = result === 'down' ? 'Aktarıcı hata veriyor' : 'Aktarıcı yanıt vermiyor';
-    b.title = (result === 'down' ? 'Aktarıcı yanıt veriyor ama sayfaları açamıyor (ör. kotası dolmuş).' : 'Aktarıcıya ulaşılamadı.')
-      + ' Ayarlardan başka bir aktarıcı girebilirsin. Tekrar denemek için tıkla.';
+    txt.textContent = result === 'down' ? tx('Aktarıcı hata veriyor', 'Relay error') : tx('Aktarıcı yanıt vermiyor', 'Relay not responding');
+    b.title = (result === 'down' ? tx('Aktarıcı yanıt veriyor ama sayfaları açamıyor (ör. kotası dolmuş).', 'The relay responds but cannot open pages (e.g. its quota is used up).') : tx('Aktarıcıya ulaşılamadı.', 'Could not reach the relay.'))
+      + tx(' Ayarlardan başka bir aktarıcı girebilirsin. Tekrar denemek için tıkla.', ' You can set another relay in Settings. Click to try again.');
   }
 }
 document.getElementById('relay')?.addEventListener('click', pingRelay);
@@ -353,7 +360,7 @@ document.addEventListener('keydown', e => {
   if (isK || (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey)) {
     e.preventDefault();
     const q = document.getElementById('q');
-    if (q) { q.focus(); q.select(); } else location.href = '/?odak=1';
+    if (q) { q.focus(); q.select(); } else location.href = HOME + '?odak=1';
   }
 });
 
@@ -372,7 +379,7 @@ function initHome() {
   engSel.value = settings.engine;
   engSel.addEventListener('change', () => {
     settings.engine = engSel.value; saveSettings(); updateMode();
-    toast('Arama motoru: ' + ENGINES[engSel.value].name);
+    toast(tx('Arama motoru: ', 'Search engine: ') + ENGINES[engSel.value].name);
   });
 
   /* Dikey sekmeler: metin varsa seçilen türde hemen arar */
@@ -389,15 +396,15 @@ function initHome() {
     clearBtn.hidden = !q.value;
     mode.replaceChildren();
     const eng = ENGINES[settings.engine].name;
-    let a = eng, b = ' · ' + VERTICAL_NAMES[vertical] + ' araması';
-    if (r && r.bang) { a = r.bang.name; b = r.kind === 'site' ? ' açılacak' : ' içinde aranacak'; }
-    else if (r && r.kind === 'site') { a = r.label; b = ' sitesine gidilecek'; }
+    let a = eng, b = ' · ' + VERTICAL_NAMES[vertical] + tx(' araması', ' search');
+    if (r && r.bang) { a = r.bang.name; b = r.kind === 'site' ? tx(' açılacak', ' will open') : tx(' içinde aranacak', ' will be searched'); }
+    else if (r && r.kind === 'site') { a = r.label; b = tx(' sitesine gidilecek', ' will be opened'); }
     mode.append(el('b', { text: a }), b);
   }
 
   function submit(raw) {
     const r = resolveInput(raw, vertical);
-    if (!r) { toast('Aranacak bir şey ya da bir adres yaz', true); q.focus(); return; }
+    if (!r) { toast(tx('Aranacak bir şey ya da bir adres yaz', 'Type something to search or an address'), true); q.focus(); return; }
     closeSuggest();
     go(r);
     renderSearches(); renderHistory();
@@ -436,13 +443,13 @@ function initHome() {
     items.forEach((it, i) => {
       const li = el('li', { id: 'sg-' + i, role: 'option', 'aria-selected': String(i === active), 'data-i': i, class: it.type });
       if (it.type === 'bang') {
-        li.append(icon('bolt'), el('span', { class: 's-text' }, el('b', { text: '!' + it.key }), ' ' + it.name), el('span', { class: 's-meta', text: 'hızlı arama' }));
+        li.append(icon('bolt'), el('span', { class: 's-text' }, el('b', { text: '!' + it.key }), ' ' + it.name), el('span', { class: 's-meta', text: tx('hızlı arama', 'quick search') }));
       } else if (it.type === 'site') {
-        li.append(icon('globe'), el('span', { class: 's-text', text: it.text }), el('span', { class: 's-meta', text: it.meta || 'siteye git' }));
+        li.append(icon('globe'), el('span', { class: 's-text', text: it.text }), el('span', { class: 's-meta', text: it.meta || tx('siteye git', 'go to site') }));
       } else {
         li.append(icon(it.recent ? 'clock' : 'search'), textWithMatch(it.text, typed));
-        if (it.recent) li.append(el('span', { class: 's-meta', text: 'son arama' }));
-        li.append(el('button', { type: 'button', class: 'icon-btn s-fill', 'data-fill': i, tabindex: '-1', 'aria-label': it.text + ' kutuya yaz' }, icon('up')));
+        if (it.recent) li.append(el('span', { class: 's-meta', text: tx('son arama', 'recent search') }));
+        li.append(el('button', { type: 'button', class: 'icon-btn s-fill', 'data-fill': i, tabindex: '-1', 'aria-label': tx(it.text + ' kutuya yaz', 'Put ' + it.text + ' in the box') }, icon('up')));
       }
       box.append(li);
     });
@@ -468,7 +475,7 @@ function initHome() {
     recent.slice(0, t ? 3 : 6).forEach(s => out.push({ type: 'search', text: s.q, recent: true }));
     if (t) {
       const seen = new Set(out.map(o => o.url));
-      [...favs.map(f => ({ url: f.url, meta: f.name })), ...history.map(h => ({ url: h.url, meta: 'açtığın site' }))]
+      [...favs.map(f => ({ url: f.url, meta: f.name })), ...history.map(h => ({ url: h.url, meta: tx('açtığın site', 'opened site') }))]
         .filter(x => !seen.has(x.url) && (lower(x.url).includes(t) || lower(x.meta).includes(t)))
         .slice(0, 2)
         .forEach(x => { seen.add(x.url); out.push({ type: 'site', text: x.url.replace(/^https?:\/\//, ''), url: x.url, meta: x.meta }); });
@@ -577,10 +584,10 @@ function initHome() {
 
   /* Hızlı arama düğmeleri */
   const bangsEl = document.getElementById('bangs');
-  bangsEl.append(el('span', { class: 'bang-hint', text: 'Hızlı arama:' }));
-  FEATURED_BANGS.forEach(k => bangsEl.append(el('button', { type: 'button', 'data-bang': k, title: BANGS[k].name + ' içinde ara' },
+  bangsEl.append(el('span', { class: 'bang-hint', text: tx('Hızlı arama:', 'Quick search:') }));
+  FEATURED_BANGS.forEach(k => bangsEl.append(el('button', { type: 'button', 'data-bang': k, title: tx(BANGS[k].name + ' içinde ara', 'Search ' + BANGS[k].name) },
     el('code', { text: '!' + k }), BANGS[k].name)));
-  bangsEl.append(el('a', { href: '/nasil-calisir#bangler', text: 'tümü' }));
+  bangsEl.append(el('a', { href: tx('/nasil-calisir', '/en/how-it-works') + '#bangler', text: tx('tümü', 'all') }));
   bangsEl.addEventListener('click', e => {
     const b = e.target.closest('[data-bang]');
     if (!b) return;
@@ -596,7 +603,7 @@ function initHome() {
   function setEditing(on) {
     favList.classList.toggle('editing', on);
     editBtn.setAttribute('aria-pressed', String(on));
-    editBtn.textContent = on ? 'Bitti' : 'Düzenle';
+    editBtn.textContent = on ? tx('Bitti', 'Done') : tx('Düzenle', 'Edit');
   }
   function renderFavs() {
     favList.replaceChildren();
@@ -607,12 +614,12 @@ function initHome() {
           el('span', { class: 'tile-text' },
             el('span', { class: 'tile-name', text: f.name }),
             el('span', { class: 'tile-host', text: hostOf(f.url) }))),
-        el('button', { class: 'tile-del', type: 'button', 'data-del': i, 'aria-label': f.name + ' kısayolunu kaldır' }, icon('x'))));
+        el('button', { class: 'tile-del', type: 'button', 'data-del': i, 'aria-label': tx(f.name + ' kısayolunu kaldır', 'Remove ' + f.name + ' shortcut') }, icon('x'))));
     });
     favList.append(el('li', { class: 'tile tile-add' },
       el('button', { class: 'tile-go', type: 'button', id: 'add-fav' },
         el('span', { class: 'ico', 'aria-hidden': 'true' }, icon('plus')),
-        el('span', { class: 'tile-text' }, el('span', { class: 'tile-name', text: 'Ekle' })))));
+        el('span', { class: 'tile-text' }, el('span', { class: 'tile-name', text: tx('Ekle', 'Add') })))));
     favList.removeAttribute('aria-busy');
     editBtn.hidden = !favs.length;
     if (!favs.length) setEditing(false);
@@ -623,7 +630,7 @@ function initHome() {
     if (del) {
       const [gone] = favs.splice(+del.dataset.del, 1);
       store.set('nx_favs', favs); renderFavs();
-      toast(gone.name + ' kaldırıldı');
+      toast(tx(gone.name + ' kaldırıldı', gone.name + ' removed'));
       return;
     }
     if (e.target.closest('#add-fav')) { openDialog(); return; }
@@ -646,13 +653,13 @@ function initHome() {
     e.preventDefault();
     const name = fName.value.trim();
     let url = fUrl.value.trim();
-    if (!name) { fErr.textContent = 'Bir ad yaz.'; fName.focus(); return; }
+    if (!name) { fErr.textContent = tx('Bir ad yaz.', 'Enter a name.'); fName.focus(); return; }
     if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
-    if (!url || !looksLikeAddress(url) || !isWebUrl(url)) { fErr.textContent = 'Geçerli bir site adresi yaz (ör. wikipedia.org).'; fUrl.focus(); return; }
-    if (favs.some(f => f.url === url)) { fErr.textContent = 'Bu site zaten kısayollarda.'; return; }
+    if (!url || !looksLikeAddress(url) || !isWebUrl(url)) { fErr.textContent = tx('Geçerli bir site adresi yaz (ör. wikipedia.org).', 'Enter a valid site address (e.g. wikipedia.org).'); fUrl.focus(); return; }
+    if (favs.some(f => f.url === url)) { fErr.textContent = tx('Bu site zaten kısayollarda.', 'This site is already in your shortcuts.'); return; }
     favs.push({ name: name.slice(0, 40), url });
     store.set('nx_favs', favs); renderFavs(); dlg.close();
-    toast(name + ' eklendi');
+    toast(tx(name + ' eklendi', name + ' added'));
   });
 
   /* ── Son aramalar ── */
@@ -660,11 +667,11 @@ function initHome() {
   function renderSearches() {
     document.getElementById('clear-searches').hidden = !searches.length;
     sList.replaceChildren();
-    if (!searches.length) { sList.append(el('li', {}, el('span', { class: 'empty', text: 'Aramaların burada, yalnızca bu tarayıcıda listelenir.' }))); return; }
+    if (!searches.length) { sList.append(el('li', {}, el('span', { class: 'empty', text: tx('Aramaların burada, yalnızca bu tarayıcıda listelenir.', 'Your searches appear here, only in this browser.') }))); return; }
     searches.slice(0, 8).forEach((s, i) => sList.append(el('li', {},
       el('button', { class: 'l-go', type: 'button', 'data-i': i }, icon('search'), el('span', { class: 'l-text', text: s.q })),
       el('time', { datetime: new Date(s.ts).toISOString(), text: relativeTime(s.ts) }),
-      el('button', { class: 'x-btn', type: 'button', 'data-del': i, 'aria-label': s.q + ' aramasını sil' }, icon('x')))));
+      el('button', { class: 'x-btn', type: 'button', 'data-del': i, 'aria-label': tx(s.q + ' aramasını sil', 'Delete search ' + s.q) }, icon('x')))));
   }
   sList.addEventListener('click', e => {
     const del = e.target.closest('[data-del]');
@@ -673,7 +680,7 @@ function initHome() {
     if (b) { q.value = searches[+b.dataset.i].q; updateMode(); submit(q.value); }
   });
   document.getElementById('clear-searches').addEventListener('click', () => {
-    searches = []; store.set('nx_searches', searches); renderSearches(); toast('Son aramalar temizlendi');
+    searches = []; store.set('nx_searches', searches); renderSearches(); toast(tx('Son aramalar temizlendi', 'Recent searches cleared'));
   });
 
   /* ── Son açılan siteler ── */
@@ -681,11 +688,11 @@ function initHome() {
   function renderHistory() {
     document.getElementById('clear-hist').hidden = !history.length;
     histList.replaceChildren();
-    if (!history.length) { histList.append(el('li', {}, el('span', { class: 'empty', text: 'Açtığın siteler burada, yalnızca bu tarayıcıda listelenir.' }))); return; }
+    if (!history.length) { histList.append(el('li', {}, el('span', { class: 'empty', text: tx('Açtığın siteler burada, yalnızca bu tarayıcıda listelenir.', 'Sites you open appear here, only in this browser.') }))); return; }
     history.slice(0, 8).forEach((h, i) => histList.append(el('li', {},
       el('button', { class: 'l-go', type: 'button', 'data-i': i, title: h.url }, icon('globe'), el('span', { class: 'l-text', text: h.url.replace(/^https?:\/\//, '') })),
       el('time', { datetime: new Date(h.ts).toISOString(), text: relativeTime(h.ts) }),
-      el('button', { class: 'x-btn', type: 'button', 'data-del': i, 'aria-label': 'Geçmişten sil' }, icon('x')))));
+      el('button', { class: 'x-btn', type: 'button', 'data-del': i, 'aria-label': tx('Geçmişten sil', 'Remove from history') }, icon('x')))));
   }
   histList.addEventListener('click', e => {
     const del = e.target.closest('[data-del]');
@@ -694,7 +701,7 @@ function initHome() {
     if (b) { const h = history[+b.dataset.i]; go({ url: h.url, label: hostOf(h.url), kind: 'site' }); renderHistory(); }
   });
   document.getElementById('clear-hist').addEventListener('click', () => {
-    history = []; store.set('nx_hist', history); renderHistory(); toast('Geçmiş temizlendi');
+    history = []; store.set('nx_hist', history); renderHistory(); toast(tx('Geçmiş temizlendi', 'History cleared'));
   });
 
   /* Başka sekmede yapılan değişiklikleri yansıt */
@@ -722,14 +729,14 @@ function initSettings() {
     const v = proxyIn.value.trim();
     let ok = false;
     try { ok = new URL(v.replace('{url}', 'x')).protocol === 'https:'; } catch {}
-    if (!ok) { proxyErr.textContent = 'https:// ile başlayan geçerli bir adres yaz.'; proxyIn.focus(); return; }
+    if (!ok) { proxyErr.textContent = tx('https:// ile başlayan geçerli bir adres yaz.', 'Enter a valid address starting with https://.'); proxyIn.focus(); return; }
     proxyErr.textContent = '';
     settings.proxyUrl = v;
-    if (saveSettings()) { toast('Aktarıcı kaydedildi'); pingRelay(); }
+    if (saveSettings()) { toast(tx('Aktarıcı kaydedildi', 'Relay saved')); pingRelay(); }
   });
   document.getElementById('proxy-reset').addEventListener('click', () => {
     settings.proxyUrl = DEFAULT_PROXY; proxyIn.value = DEFAULT_PROXY; proxyErr.textContent = '';
-    if (saveSettings()) { toast('Varsayılan aktarıcıya dönüldü'); pingRelay(); }
+    if (saveSettings()) { toast(tx('Varsayılan aktarıcıya dönüldü', 'Back to the default relay')); pingRelay(); }
   });
 
   const engine = document.getElementById('engine');
@@ -737,7 +744,7 @@ function initSettings() {
   engine.value = settings.engine;
   engine.addEventListener('change', () => {
     settings.engine = engine.value;
-    if (saveSettings()) toast('Arama motoru: ' + ENGINES[engine.value].name);
+    if (saveSettings()) toast(tx('Arama motoru: ', 'Search engine: ') + ENGINES[engine.value].name);
   });
 
   document.querySelectorAll('input[name="theme"]').forEach(r => {
@@ -754,27 +761,28 @@ function initSettings() {
 
   const counts = () => {
     document.getElementById('data-counts').textContent =
-      favs.length + ' kısayol, ' + searches.length + ' arama ve ' + history.length + ' site kaydı bu tarayıcıda saklı.';
+      tx(favs.length + ' kısayol, ' + searches.length + ' arama ve ' + history.length + ' site kaydı bu tarayıcıda saklı.',
+         favs.length + ' shortcuts, ' + searches.length + ' searches and ' + history.length + ' site records are stored in this browser.');
   };
   counts();
   document.getElementById('wipe-searches').addEventListener('click', () => {
-    searches = []; store.set('nx_searches', searches); counts(); toast('Son aramalar temizlendi');
+    searches = []; store.set('nx_searches', searches); counts(); toast(tx('Son aramalar temizlendi', 'Recent searches cleared'));
   });
   document.getElementById('wipe-hist').addEventListener('click', () => {
-    history = []; store.set('nx_hist', history); counts(); toast('Site geçmişi temizlendi');
+    history = []; store.set('nx_hist', history); counts(); toast(tx('Site geçmişi temizlendi', 'Site history cleared'));
   });
   document.getElementById('reset-favs').addEventListener('click', () => {
-    favs = DEFAULT_FAVS.slice(); store.set('nx_favs', favs); counts(); toast('Kısayollar varsayılana döndü');
+    favs = DEFAULT_FAVS.slice(); store.set('nx_favs', favs); counts(); toast(tx('Kısayollar varsayılana döndü', 'Shortcuts reset'));
   });
   document.getElementById('wipe-all').addEventListener('click', () => {
-    if (!confirm('Kısayollar, aramalar, geçmiş ve ayarlar bu tarayıcıdan silinecek. Devam edilsin mi?')) return;
+    if (!confirm(tx('Kısayollar, aramalar, geçmiş ve ayarlar bu tarayıcıdan silinecek. Devam edilsin mi?', 'Shortcuts, searches, history and settings will be deleted from this browser. Continue?'))) return;
     ['nx_favs', 'nx_hist', 'nx_searches', 'nx_settings'].forEach(k => store.remove(k));
     favs = DEFAULT_FAVS.slice(); history = []; searches = []; settings = Object.assign({}, DEFAULT_SETTINGS);
     applyPrefs();
     proxyIn.value = DEFAULT_PROXY; engine.value = settings.engine;
     for (const id of Object.keys(toggles)) document.getElementById(id).checked = true;
     document.querySelectorAll('input[name="theme"]').forEach(r => { r.checked = r.value === 'dark'; });
-    counts(); toast('Tüm veriler silindi');
+    counts(); toast(tx('Tüm veriler silindi', 'All data deleted'));
   });
 }
 
@@ -940,6 +948,11 @@ function glassSelect(sel) {
   sync();
 }
 document.querySelectorAll('select').forEach(glassSelect);
+
+/* Dil düğmesi: seçim hatırlanır, Türkçe sayfadaki otomatik İngilizce yönlendirmesi bir daha çalışmaz. */
+document.querySelectorAll('a[data-lang]').forEach(a => a.addEventListener('click', () => {
+  try { localStorage.setItem('nx_lang', a.dataset.lang); } catch {}
+}));
 
 initPills();
 initGlow();
