@@ -70,6 +70,14 @@ const FEATURED_BANGS = ['yt', 'w', 'gh', 'r', 'x', 't', 'm'];
 const SUGGEST_URL = `https://suggestqueries.google.com/complete/search?client=firefox&hl=${LANG}&q=`;
 const PING_TARGET = 'https://www.bing.com/favicon.ico';
 
+/* Sabit kısayollar: herkeste görünür, silinemez; kullanıcının kendi kısayollarından sonra gelir. */
+const PINNED_FAVS = [
+  { name: 'Loldle',   url: 'https://loldle.net' },
+  { name: 'RiftRoam', url: 'https://riftroam.com' },
+  { name: 'NexWatch', url: 'https://nexwatch.com.tr' },
+];
+const bareHost = (u) => { try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } };
+const PINNED_HOSTS = new Set(PINNED_FAVS.map(f => bareHost(f.url)));
 const DEFAULT_FAVS = [
   { name: 'Wikipedia', url: 'https://wikipedia.org' },
   { name: 'YouTube',   url: 'https://youtube.com' },
@@ -198,6 +206,7 @@ const ICONS = {
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
   bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
   up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  pin: '<path d="M9.5 3.5h5l-.8 5.2 3.3 3.1v1.7H7v-1.7l3.3-3.1z"/><path d="M12 13.5V20"/>',
   chev: '<path d="M6 9l6 6 6-6"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
 };
@@ -608,6 +617,7 @@ function initHome() {
   function renderFavs() {
     favList.replaceChildren();
     favs.forEach((f, i) => {
+      if (PINNED_HOSTS.has(bareHost(f.url))) return; // sabit listede zaten var
       favList.append(el('li', { class: 'tile' },
         el('button', { class: 'tile-go', type: 'button', 'data-i': i, title: f.url },
           siteIcon(f.url, f.name),
@@ -615,6 +625,15 @@ function initHome() {
             el('span', { class: 'tile-name', text: f.name }),
             el('span', { class: 'tile-host', text: hostOf(f.url) }))),
         el('button', { class: 'tile-del', type: 'button', 'data-del': i, 'aria-label': tx(f.name + ' kısayolunu kaldır', 'Remove ' + f.name + ' shortcut') }, icon('x'))));
+    });
+    PINNED_FAVS.forEach((f, i) => {
+      favList.append(el('li', { class: 'tile pinned' },
+        el('button', { class: 'tile-go', type: 'button', 'data-pin': i, title: f.url },
+          siteIcon(f.url, f.name),
+          el('span', { class: 'tile-text' },
+            el('span', { class: 'tile-name', text: f.name }),
+            el('span', { class: 'tile-host', text: hostOf(f.url) }))),
+        el('span', { class: 'tile-pin', title: tx('Sabit kısayol', 'Pinned shortcut') }, icon('pin'))));
     });
     favList.append(el('li', { class: 'tile tile-add' },
       el('button', { class: 'tile-go', type: 'button', id: 'add-fav' },
@@ -634,9 +653,9 @@ function initHome() {
       return;
     }
     if (e.target.closest('#add-fav')) { openDialog(); return; }
-    const b = e.target.closest('[data-i]');
+    const b = e.target.closest('[data-i], [data-pin]');
     if (b && !favList.classList.contains('editing')) {
-      const f = favs[+b.dataset.i];
+      const f = b.dataset.pin != null ? PINNED_FAVS[+b.dataset.pin] : favs[+b.dataset.i];
       go({ url: f.url, label: hostOf(f.url), kind: 'site' }); renderHistory();
     }
   });
@@ -656,7 +675,7 @@ function initHome() {
     if (!name) { fErr.textContent = tx('Bir ad yaz.', 'Enter a name.'); fName.focus(); return; }
     if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
     if (!url || !looksLikeAddress(url) || !isWebUrl(url)) { fErr.textContent = tx('Geçerli bir site adresi yaz (ör. wikipedia.org).', 'Enter a valid site address (e.g. wikipedia.org).'); fUrl.focus(); return; }
-    if (favs.some(f => f.url === url)) { fErr.textContent = tx('Bu site zaten kısayollarda.', 'This site is already in your shortcuts.'); return; }
+    if (favs.some(f => f.url === url) || PINNED_HOSTS.has(bareHost(url))) { fErr.textContent = tx('Bu site zaten kısayollarda.', 'This site is already in your shortcuts.'); return; }
     favs.push({ name: name.slice(0, 40), url });
     store.set('nx_favs', favs); renderFavs(); dlg.close();
     toast(tx(name + ' eklendi', name + ' added'));

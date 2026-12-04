@@ -338,3 +338,7 @@ input, textarea, select, [contenteditable="true"] { caret-color: var(--deep); }
 }
 .lang:hover { color: var(--frost); background: rgba(28, 40, 48, .8); }
 .lang + .nav { margin-left: 8px; }
+
+/* Sabit kısayol: sağ üstte küçük raptiye; düzenleme modunda silinemez. */
+.tile.pinned .tile-pin { position: absolute; top: 9px; right: 10px; width: 14px; height: 14px; color: rgba(230, 239, 240, .45); pointer-events: auto; }
+.tile.pinned .tile-pin svg { width: 14px; height: 14px; }
