@@ -1,5 +1,5 @@
 /* NexSearch — "Gece" teması
-   Gece mavisi kubbe, yukarıdan soğuk ışık; iki yanda sütunlar, gökte süzülen kanatlı mermer
+   Ay ışığında katedral tonozu (arka plan görseli), önünde üç derinlikte süzülen kanatlı mermer
    figürler (alttan bakış). Yüzeyler açık mermer levha: koyu gök üstünde beyaz heykel gibi durur.
    Tek vurgu: buz mavisi (gök üstünde) / koyu deniz yeşili (mermer üstünde). Sıcak renk yok.
    style.css'in üstüne yüklenir. Görseller: Met Museum Open Access (CC0). */
@@ -58,79 +58,65 @@ body {
 ::selection { background: var(--ice); color: var(--marble-ink); }
 :focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
 
-/* ── Sahne: derinlik katmanları (arkadan öne) ──
-   1 uzak kemer (sisli)  2 uzak melek (bulanık)  3 orta kemer  4 ışık huzmesi  5 ana figür (net)
-   6 yakın kemer (koyu)  7 sis  8 ön plan sütunları (koyu, hafif bulanık).
-   --px/--py: fare konumu (-1..1), --sy: kaydırma; app.js yazar. Derin katman az, yakın katman çok kayar. */
+/* ── Sahne: arka plan görseli + üç derinlikte melek ──
+   Arka plan (katedral tonozu, ay) en arkada ve en az kayar. Melekler üç mesafede:
+   uzak (küçük, bulanık, sisli) · orta · yakın (büyük, net). Önde tek ince tane + okunurluk için sol karartma.
+   --px/--py: fare konumu (-1..1), --sy: kaydırma; app.js yazar. Yakın katman daha çok kayar. */
 .aurora { z-index: 0; contain: none; overflow: hidden; --px: 0; --py: 0; --sy: 0; }
 .aurora i, .aurora b, .aurora::before, .aurora::after {
   position: absolute; display: block; border-radius: 0; animation: none; filter: none; opacity: 1; will-change: auto;
-  inset: auto; background: none;
+  inset: auto; background: none; content: none;
   translate: calc(var(--px) * var(--d, 0) * 1px) calc(var(--py) * var(--d, 0) * .6px - var(--sy) * var(--s, 0) * 1px);
 }
-.aurora .k {
-  inset: -5% -4% -3% -4%;
-  background: var(--k) 70% 100% / cover no-repeat;
+/* Arka plan: biraz büyük tutulur ki kayınca kenar görünmesin. */
+.aurora .k-uzak {
+  inset: -4%; z-index: 1; --d: 10; --s: .015;
+  background: var(--night-1) url("img/arka-masaustu.webp") 50% 40% / cover no-repeat;
 }
-.k-uzak  { --k: url("img/kemer-uzak.svg");  --d: 6;  --s: .04; z-index: 1; filter: blur(.8px) !important; opacity: .9 !important; }
-.k-orta  { --k: url("img/kemer-orta.svg");  --d: 14; --s: .09; z-index: 3; }
-.k-yakin { --k: url("img/kemer-yakin.svg"); --d: 30; --s: .18; z-index: 6; }
-.aurora .sis {
-  inset: 0; z-index: 7; --d: 0;
-  background:
-    url("img/tane-ince.png") 0 0 / 256px 256px,
-    linear-gradient(0deg, rgba(120, 165, 174, .14), transparent 34%),
-    radial-gradient(ellipse 60% 40% at 66% 30%, rgba(120, 170, 180, .1), transparent 70%);
-}
-/* 4: kemer açıklığından inen ışık */
-.aurora i:nth-child(1) {
-  z-index: 4; --d: 4; top: -10vh; right: 4vw; width: 52vw; height: 125vh;
-  background: linear-gradient(196deg, rgba(150, 196, 204, .2), rgba(150, 196, 204, .05) 45%, transparent 70%);
-  clip-path: polygon(44% 0, 74% 0, 100% 100%, 8% 100%);
-  mix-blend-mode: screen;
-}
-/* 8: ön plan sütunları; en yakın, en koyu, hafif bulanık */
-.aurora i:nth-child(2), .aurora::before {
-  content: ""; z-index: 8; --d: 44; --s: .3;
-  width: clamp(130px, calc(var(--gutter-w) + 40px), 270px); aspect-ratio: 394 / 1500;
-  bottom: -10vh; top: auto;
-  background: url("img/sutun-gece.webp") center bottom / contain no-repeat;
-  filter: brightness(.48) contrast(1.15) blur(1.2px) drop-shadow(0 0 30px rgba(0, 0, 0, .6));
-}
-.aurora i:nth-child(2) { left: clamp(-90px, -3vw, -24px); right: auto; }
-.aurora::before { right: clamp(-90px, -3vw, -24px); left: auto; transform: scaleX(-1); filter: brightness(.38) contrast(1.15) blur(1.2px); }
-/* 5: ana figür; iç sayfalarda kenar boşluğundaki küçük melek */
-.aurora i:nth-child(3) {
-  z-index: 5; --d: 22; --s: .14;
-  width: clamp(170px, calc(var(--gutter-w) + 40px), 300px); aspect-ratio: 530 / 900;
-  right: calc(clamp(120px, calc(var(--gutter-w) + 30px), 250px) * .55); top: 18vh; left: auto; bottom: auto;
-  background: url("img/melek-cocuk.webp") center / contain no-repeat;
-  filter: drop-shadow(0 40px 40px rgba(0, 0, 0, .55));
-  animation: suzul 12s ease-in-out infinite alternate;
-}
-/* 2: uzak melek, iki kemer arasında */
-.aurora::after { content: none; z-index: 2; }
+.aurora .k-orta, .aurora .k-yakin, .aurora i:nth-child(2), .aurora::before { display: none; }
 
+/* Melekler: ::after uzak, i:nth-child(1) orta, i:nth-child(3) yakın. Yalnızca ana sayfada. */
+body[data-page="home"] .aurora::after {
+  content: ""; z-index: 2; --d: 14; --s: .03;
+  width: clamp(70px, 6vw, 104px); height: auto; aspect-ratio: 530 / 900;
+  left: auto; right: clamp(300px, calc(var(--gutter-w) + 250px), 520px); top: clamp(300px, 40vh, 400px);
+  background: url("img/melek-cocuk.webp") center / contain no-repeat;
+  filter: brightness(.5) contrast(.8) blur(1.6px); opacity: .85;
+  animation: suzul2 15s ease-in-out infinite alternate;
+}
+body[data-page="home"] .aurora i:nth-child(1) {
+  z-index: 3; --d: 22; --s: .06;
+  width: clamp(120px, 11vw, 180px); height: auto; aspect-ratio: 558 / 1000;
+  left: auto; right: clamp(400px, calc(var(--gutter-w) + 330px), 640px); top: clamp(70px, 9vh, 100px);
+  background: url("img/melek-mum.webp") center / contain no-repeat;
+  filter: brightness(.72) blur(.5px); transform: rotate(-8deg);
+  animation: suzul3 13s ease-in-out infinite alternate;
+}
 body[data-page="home"] .aurora i:nth-child(3) {
-  height: clamp(480px, 86vh, 960px); width: auto; aspect-ratio: 449 / 1300;
-  right: clamp(90px, calc(var(--gutter-w) - 10px), 300px); top: clamp(70px, 10vh, 120px);
-  background-image: url("img/melek-zafer.webp");
+  z-index: 5; --d: 34; --s: .12;
+  height: clamp(460px, 82vh, 920px); width: auto; aspect-ratio: 449 / 1300;
+  left: auto; right: clamp(90px, calc(var(--gutter-w) - 10px), 300px); top: clamp(80px, 12vh, 130px);
+  background: url("img/melek-zafer.webp") center / contain no-repeat;
+  filter: drop-shadow(0 40px 40px rgba(0, 0, 0, .55));
   animation: suzul 11s ease-in-out infinite alternate;
 }
-body[data-page="home"] .aurora::after {
-  content: ""; --d: 10; --s: .06; width: clamp(110px, 10vw, 170px); aspect-ratio: 558 / 1000;
-  right: clamp(330px, calc(var(--gutter-w) + 250px), 600px); top: clamp(90px, 13vh, 140px);
-  background: url("img/melek-mum.webp") center / contain no-repeat;
-  filter: brightness(.6) contrast(.85) blur(1.4px); opacity: .8;
-  transform: rotate(-8deg);
-  animation: suzul2 14s ease-in-out infinite alternate;
-}
 @keyframes suzul { from { transform: translate3d(0, -8px, 0) rotate(-.8deg); } to { transform: translate3d(0, 12px, 0) rotate(.6deg); } }
-@keyframes suzul2 { from { transform: translate3d(0, 6px, 0) rotate(-8deg); } to { transform: translate3d(0, -10px, 0) rotate(-6.5deg); } }
+@keyframes suzul2 { from { transform: translate3d(0, 5px, 0); } to { transform: translate3d(0, -7px, 0); } }
+@keyframes suzul3 { from { transform: translate3d(0, 6px, 0) rotate(-8deg); } to { transform: translate3d(0, -10px, 0) rotate(-6.5deg); } }
 
-/* İç sayfalarda figür yalnızca kenar boşluğu yeterliyse görünür; metnin üstüne binmez. */
-@media (max-width: 1499px) { body:not([data-page="home"]) .aurora i:nth-child(3) { display: none; } }
-@media (max-width: 1279px) { .aurora i:nth-child(2), .aurora::before { display: none; } }
+/* Ön: ince tane, alt sis, metnin durduğu sol tarafta hafif karartma (okunurluk). */
+.aurora .sis {
+  inset: 0; z-index: 6; --d: 0;
+  background:
+    url("img/tane-ince.png") 0 0 / 256px 256px,
+    linear-gradient(90deg, rgba(4, 10, 14, .62) 0%, rgba(4, 10, 14, .3) 38%, transparent 62%),
+    linear-gradient(0deg, rgba(4, 10, 14, .55), transparent 40%);
+}
+body:not([data-page="home"]) .aurora .sis {
+  background:
+    url("img/tane-ince.png") 0 0 / 256px 256px,
+    linear-gradient(0deg, rgba(4, 10, 14, .82), rgba(4, 10, 14, .55) 50%, rgba(4, 10, 14, .35));
+}
 
 main, .top, .foot { position: relative; z-index: 1; }
 
@@ -250,14 +236,14 @@ main, .top, .foot { position: relative; z-index: 1; }
 
 /* ── Mobil ── */
 @media (max-width: 760px) {
+  .aurora .k-uzak { background-image: url("img/arka-mobil.webp"); background-position: 50% 30%; }
   body[data-page="home"] .aurora i:nth-child(3) { height: auto; width: 31vw; right: 3vw; top: 108px; }
+  body[data-page="home"] .aurora i:nth-child(1) { width: 19vw; right: auto; left: 10vw; top: 150px; }
   body[data-page="home"] .aurora::after { display: none; }
+  .aurora .sis { background: url("img/tane-ince.png") 0 0 / 256px 256px, linear-gradient(0deg, rgba(4, 10, 14, .8), rgba(4, 10, 14, .25) 55%, transparent 80%) !important; }
   .home { padding-top: 30vh; }
   .hero h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
   .dock { min-height: 56px; }
-  .aurora i:nth-child(1) { width: 90vw; right: -20vw; }
-  .aurora .k { background-position: 78% 100%; }
-  .k-yakin { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) { .aurora i, .aurora::after { animation: none !important; } .aurora i, .aurora b, .aurora::before, .aurora::after { translate: none; } }
