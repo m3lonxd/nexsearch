@@ -4,6 +4,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "pages", ROOT / "site"
 
+# Tema: "gece" (gece mavisi, kanatlı figürler) ya da "olimp" (kobalt gök, mermer baş).
+THEME = "gece"
+THEME_COLOR = {"gece": "#0a141a", "olimp": "#062658"}[THEME]
+
 NAV = [("/", "Ara", "home"), ("/nasil-calisir", "Nasıl çalışır", "how"),
        ("/gizlilik", "Gizlilik", "privacy"), ("/ayarlar", "Ayarlar", "settings")]
 
@@ -18,7 +22,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#062658">
+<meta name="theme-color" content="{theme_color}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -29,7 +33,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
-<link rel="stylesheet" href="/assets/olimp.css">
+<link rel="stylesheet" href="/assets/{theme}.css">
 </head>
 <body data-page="{page}">
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -58,6 +62,6 @@ for src in sorted(SRC.glob("*.html")):
     nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if key == m["page"] else ""}>{label}</a>'
         for href, label, key in NAV)
-    html = HEAD.format(title=m["title"], desc=m["desc"], page=m["page"], mark=MARK, nav=nav) + body + FOOT
+    html = HEAD.format(theme=THEME, theme_color=THEME_COLOR, title=m["title"], desc=m["desc"], page=m["page"], mark=MARK, nav=nav) + body + FOOT
     (OUT / src.name).write_text(html, encoding="utf-8")
     print("yazıldı:", src.name)
