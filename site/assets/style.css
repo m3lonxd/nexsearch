@@ -566,3 +566,12 @@ kbd { font-family: var(--f-mono); font-size: .8rem; border-radius: 7px; padding:
 @media (hover: none) { .keys { display: none; } .bar::after, .tile-go::after, .list::after, .btn::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .calm *, .calm *::before, .calm *::after { animation: none !important; transition: none !important; }
+
+/* ── Site logoları: marka SVG'si maske olarak, marka rengiyle; yoksa site simgesi, o da yoksa harf ── */
+.ico { position: relative; overflow: hidden; }
+.ico.logo i { display: block; width: 22px; height: 22px; background: var(--brand, currentColor);
+  -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.ico img { position: absolute; width: 22px; height: 22px; object-fit: contain; opacity: 0; }
+.ico.has-img img { position: static; opacity: 1; }
+.ico.has-img b { display: none; }
+.ico b { font-weight: inherit; }

@@ -136,6 +136,43 @@ function looksLikeAddress(s) {
   return /^(localhost|[\w-]+(\.[\w-]+)*\.[a-z]{2,}|\d{1,3}(\.\d{1,3}){3})(:\d+)?([/?#].*)?$/i.test(s);
 }
 const lower = s => s.toLocaleLowerCase('tr');
+/* Kısayol logoları: bilinen markalar için resmi SVG (simple-icons, CC0) ve marka rengi;
+   diğer siteler için DuckDuckGo simge servisi aktarıcı üzerinden çekilir (ziyaretçi IP'si siteye gitmez). */
+const BRAND_LOGOS = {
+  'wikipedia.org': ['wikipedia', '#000000'],
+  'youtube.com': ['youtube', '#FF0000'],
+  'youtu.be': ['youtube', '#FF0000'],
+  'github.com': ['github', '#181717'],
+  'reddit.com': ['reddit', '#FF4500'],
+  'x.com': ['x', '#000000'],
+  'twitter.com': ['x', '#000000'],
+};
+function brandOf(url) {
+  let h;
+  try { h = new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return null; }
+  for (const [d, v] of Object.entries(BRAND_LOGOS)) if (h === d || h.endsWith('.' + d)) return v;
+  return null;
+}
+function siteIcon(url, name) {
+  const letter = (String(name || '').trim()[0] || '?').toLocaleUpperCase('tr');
+  const brand = brandOf(url);
+  if (brand) {
+    const n = el('span', { class: 'ico logo', 'aria-hidden': 'true' }, el('i'));
+    n.style.setProperty('--logo', `url("/assets/img/logo/${brand[0]}.svg")`);
+    n.style.setProperty('--brand', brand[1]);
+    return n;
+  }
+  const n = el('span', { class: 'ico', 'aria-hidden': 'true' }, el('b', { text: letter }));
+  let host;
+  try { host = new URL(url).hostname; } catch { return n; }
+  const img = el('img', { alt: '', width: '22', height: '22', decoding: 'async', referrerpolicy: 'no-referrer',
+    src: proxied('https://icons.duckduckgo.com/ip3/' + host + '.ico') });
+  img.addEventListener('load', () => { if (img.naturalWidth > 1) n.classList.add('has-img'); else img.remove(); }, { once: true });
+  img.addEventListener('error', () => img.remove(), { once: true });
+  n.append(img);
+  return n;
+}
+
 function el(tag, attrs, ...kids) {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
@@ -564,7 +601,7 @@ function initHome() {
     favs.forEach((f, i) => {
       favList.append(el('li', { class: 'tile' },
         el('button', { class: 'tile-go', type: 'button', 'data-i': i, title: f.url },
-          el('span', { class: 'ico', 'aria-hidden': 'true', text: (f.name.trim()[0] || '?').toLocaleUpperCase('tr') }),
+          siteIcon(f.url, f.name),
           el('span', { class: 'tile-text' },
             el('span', { class: 'tile-name', text: f.name }),
             el('span', { class: 'tile-host', text: hostOf(f.url) }))),
