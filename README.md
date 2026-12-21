@@ -87,6 +87,8 @@ npx wrangler secret put RELAY_SECRET
 npx wrangler deploy
 ```
 
+The relay limits each decoded upstream response to 5 MiB by default. Set `MAX_UPSTREAM_BYTES` to a positive integer to change the byte limit. Oversized responses return HTTP 502.
+
 The search relay runs with Node 20+ and needs `RELAY_SECRET` (at least 32 characters) in its environment:
 
 ```bash

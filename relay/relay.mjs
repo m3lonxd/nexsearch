@@ -13,6 +13,7 @@
  *            GET /health
  */
 import http from 'node:http';
+import { pathToFileURL } from 'node:url';
 import crypto from 'node:crypto';
 
 const PORT = Number(process.env.PORT || 8120);
@@ -20,6 +21,10 @@ const HOST = process.env.HOST || '127.0.0.1';
 const SECRET = process.env.RELAY_SECRET || '';
 const TIMEOUT_MS = 15000;
 const MAX_BODY = 64 * 1024;
+const MAX_UPSTREAM_BYTES = Number(process.env.MAX_UPSTREAM_BYTES ?? 5 * 1024 * 1024);
+if (!Number.isSafeInteger(MAX_UPSTREAM_BYTES) || MAX_UPSTREAM_BYTES <= 0) {
+  throw new Error('MAX_UPSTREAM_BYTES must be a positive integer');
+}
 
 const ALLOWED_HOSTS = new Set([
   'html.duckduckgo.com',
@@ -66,8 +71,9 @@ function readBody(req) {
   });
 }
 
-const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://relay');
+export const server = http.createServer(async (req, res) => {
+  let url;
+  try { url = new URL(req.url, 'http://relay'); } catch { return send(res, 400, 'bad url'); }
 
   if (url.pathname === '/health') return send(res, 200, 'ok');
   if (url.pathname !== '/r') return send(res, 404, 'not found');
@@ -105,12 +111,24 @@ const server = http.createServer(async (req, res) => {
 
   const out = {};
   for (const k of PASS_RESPONSE_HEADERS) { const v = upstream.headers.get(k); if (v) out[k] = v; }
-  let buf;
-  try { buf = Buffer.from(await upstream.arrayBuffer()); } catch { return send(res, 502, 'upstream read failed'); }
+  // Count decoded bytes before committing response headers. Leaving the
+  // async iterator early cancels the upstream stream, including chunked bodies.
+  const chunks = [];
+  let size = 0;
+  try {
+    for await (const chunk of upstream.body ?? []) {
+      size += chunk.byteLength;
+      if (size > MAX_UPSTREAM_BYTES) return send(res, 502, 'upstream too large');
+      chunks.push(chunk);
+    }
+  } catch { return send(res, 502, 'upstream read failed'); }
+  const buf = Buffer.concat(chunks, size);
   out['content-length'] = String(buf.length);
   res.writeHead(upstream.status, out);
   res.end(buf);
 });
 
 server.requestTimeout = 30000;
-server.listen(PORT, HOST, () => console.log(`nexsearch-relay ${HOST}:${PORT}`));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  server.listen(PORT, HOST, () => console.log(`nexsearch-relay ${HOST}:${PORT}`));
+}

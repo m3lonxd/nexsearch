@@ -4,3 +4,4 @@ orig/
 proxy/.wrangler/
 proxy/node_modules/
 onizleme/
+__pycache__/
