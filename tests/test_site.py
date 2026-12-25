@@ -1,27 +1,74 @@
 import http.client
+from html.parser import HTMLParser
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
 import threading
 import unittest
 from unittest.mock import patch
+from urllib.parse import unquote, urlsplit
 
 from tools import serve
+
+
+class LocalAssets(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.paths = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "link" and "hreflang" in dict(attrs):
+            return
+        for name, value in attrs:
+            if not value or name not in ("href", "src"):
+                continue
+            url = urlsplit(value)
+            if url.scheme or url.netloc or not url.path:
+                continue
+            path = unquote(url.path)
+            # Navigation uses extensionless routes such as /en/settings.
+            if tag == "a" and not Path(path).suffix:
+                continue
+            self.paths.append(path)
 
 
 class BuildTest(unittest.TestCase):
     def test_build(self):
         with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp) / "preview"
+            root = Path(tmp).resolve()
+            out = root / "preview"
+            # The build copies site/ first. Stale HTML must not mask a missing template.
+            (root / "tools").mkdir()
+            shutil.copy(serve.ROOT / "tools/build.py", root / "tools")
+            shutil.copytree(serve.ROOT / "pages", root / "pages")
+            shutil.copytree(serve.ROOT / "site", root / "site",
+                            ignore=shutil.ignore_patterns("*.html", ".vercel"))
             subprocess.run(
-                [sys.executable, "tools/build.py"], check=True, cwd=serve.ROOT,
+                [sys.executable, "tools/build.py"], check=True, cwd=root,
                 env={**os.environ, "NX_OUT": str(out), "PYTHONUTF8": "1"},
             )
-            for path in ["index.html", "en/index.html", "404.html"]:
-                self.assertIn("<html", (out / path).read_text(encoding="utf-8"))
+            for path in (
+                "index.html", "ayarlar.html", "gizlilik.html", "nasil-calisir.html", "404.html",
+                "en/index.html", "en/settings.html", "en/privacy.html", "en/how-it-works.html",
+            ):
+                with self.subTest(page=path):
+                    self.assertTrue((out / path).is_file())
+                    self.assertIn("<html", (out / path).read_text(encoding="utf-8"))
             self.assertTrue((out / "assets/app.js").is_file())
+
+            for page in out.rglob("*.html"):
+                assets = LocalAssets()
+                assets.feed(page.read_text(encoding="utf-8"))
+                assets.close()
+                for path in assets.paths:
+                    with self.subTest(page=page.relative_to(out), asset=path):
+                        base = out if path.startswith("/") else page.parent
+                        target = (base / path.lstrip("/")).resolve()
+                        self.assertTrue(target.is_relative_to(out))
+                        self.assertTrue(target.is_file())
 
 
 class PreviewTest(unittest.TestCase):
